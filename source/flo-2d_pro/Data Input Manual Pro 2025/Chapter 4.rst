@@ -335,7 +335,6 @@ System Control Data
      - **RANGE**
      - **DESCRIPTION**
 
-
    * - AMANN
      - **r**
      - **0**
@@ -343,22 +342,35 @@ System Control Data
        **-1 to 1**
 
        **-99, > 1.0**
-     - Adjusts the floodplain Manning's n roughness coefficient at runtime.
+     - Adjusts the floodplain Manning's n roughness coefficient
+       during the simulation.
 
-       The adjustment depends on the AMANN value:
+       The AMANN value determines how Manning's n is adjusted:
 
-       - **AMANN = 0:** No adjustment (n = n).
-       - **|AMANN| < 1:** Add AMANN to n (n = n + AMANN).
-       - **AMANN > 1:** Multiply n by AMANN (n = n * AMANN).
-       - **AMANN < -1:** Multiply n by (1 + AMANN), where AMANN is negative.
+       .. list-table::
+          :header-rows: 1
+          :widths: 25 40 35
 
-       After the AMANN adjustment, the shallow n adjustment is applied.
+          * - AMANN Value
+            - Adjustment
+            - Calculation
+          * - 0
+            - No change
+            - n = n
+          * - Between -1 and 1
+            - Add or subtract from n
+            - n = n + AMANN
+          * - Greater than 1
+            - Multiply n by AMANN
+            - n = n * AMANN
+          * - Less than -1
+            - Multiply n by (1 + AMANN)
+            - n = n * (1 + AMANN)
+          * - -99
+            - Disable depth-integrated n and Courant number adjustments
+            - Special option
 
-       **Special condition:**
-
-       - **AMANN = -99:** Disables the depth-integrated n-value
-         adjustment and the adjustment for exceeding the Courant number.
-
+       The shallow n adjustment is applied after AMANN.
 
    * - DEPRESSDEPTH
      - **r**
