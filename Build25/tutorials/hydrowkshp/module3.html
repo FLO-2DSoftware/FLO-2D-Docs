@@ -10,10 +10,10 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=03f7f294" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=dd45fad0" />
 
   
     <link rel="shortcut icon" href="../../_static/favicon.ico"/>
@@ -27,7 +27,7 @@
       <script>let toggleOpenOnPrint = 'true';</script>
       <script src="../../_static/togglebutton.js?v=b8b12719"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
       <script src="../../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
       <script src="../../_static/dark_mode_js/theme_switcher.js?v=80b0673b"></script>
@@ -67,7 +67,6 @@
 <li class="toctree-l1"><a class="reference internal" href="../../flo-2d_florunner/index.html">FLO-2D FLORunner</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">FLO-2D Gila Tutorials</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../Self-Help-Kit-Gila/index.html">Self-Help Kit Gila</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../afma-prereq/index.html">AFMA 2026 Pre-Requisite Workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../GeoPackage/index.html">GeoPackage Tools &amp; Tips</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">Hydrologic Mapping and Data Access Workshop</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="module1.html">Module 1 - Workshop Setup</a></li>
@@ -190,41 +189,41 @@ however, it consistently resolves display and connection issues for WCS-based 3D
 <p class="sd-card-text">If download issues occur, incomplete raster may result.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p class="sd-card-text">If the downloaded raster contains blank areas, unexpected NoData regions, or 0-elevation pixels that are not physically realistic for the terrain,
+<p>If the downloaded raster contains blank areas, unexpected NoData regions, or 0-elevation pixels that are not physically realistic for the terrain,
 the dataset is incomplete.</p>
 </div>
 <p class="sd-card-text"><strong>Patching Procedure</strong></p>
 <ol class="arabic simple">
-<li><p class="sd-card-text">Identifying the missing or corrupted areas (typically visible as NoData or anomalous 0 values).</p></li>
+<li><p>Identifying the missing or corrupted areas (typically visible as NoData or anomalous 0 values).</p></li>
 </ol>
 <p class="sd-card-text"><img alt="hydrow025i" src="../../_images/hydrow025i.png" /></p>
 <ol class="arabic simple" start="2">
-<li><p class="sd-card-text">Download the small missing sections using a tighter extent that fully covers the gap.</p></li>
+<li><p>Download the small missing sections using a tighter extent that fully covers the gap.</p></li>
 </ol>
 <p class="sd-card-text"><img alt="hydrow025k" src="../../_images/hydrow025k.png" /></p>
 <ol class="arabic simple" start="3">
-<li><p class="sd-card-text">Verifying that all rasters share:</p>
+<li><p>Verifying that all rasters share:</p>
 <ul class="simple">
-<li><p class="sd-card-text">The same coordinate reference system (CRS)</p></li>
-<li><p class="sd-card-text">The same cell size</p></li>
-<li><p class="sd-card-text">The same NoData definition</p></li>
+<li><p>The same coordinate reference system (CRS)</p></li>
+<li><p>The same cell size</p></li>
+<li><p>The same NoData definition</p></li>
 </ul>
 </li>
-<li><p class="sd-card-text">Merging (mosaicking) the rasters into a single continuous dataset using tools such as:</p>
+<li><p>Merging (mosaicking) the rasters into a single continuous dataset using tools such as:</p>
 <ul class="simple">
-<li><p class="sd-card-text">GDAL Merge</p></li>
-<li><p class="sd-card-text">Build Virtual Raster (VRT)</p></li>
-<li><p class="sd-card-text">Merge in QGIS Processing</p></li>
+<li><p>GDAL Merge</p></li>
+<li><p>Build Virtual Raster (VRT)</p></li>
+<li><p>Merge in QGIS Processing</p></li>
 </ul>
 </li>
 </ol>
 <p class="sd-card-text"><img alt="hydrow025j" src="../../_images/hydrow025j.png" /></p>
 <p class="sd-card-text">After merging, confirm:</p>
 <ul class="simple">
-<li><p class="sd-card-text">No unintended NoData seams remain.</p></li>
-<li><p class="sd-card-text">Elevation statistics are reasonable (minimum, maximum, and mean).</p></li>
-<li><p class="sd-card-text">The raster extent fully covers the intended modeling domain.</p></li>
-<li><p class="sd-card-text">This approach avoids re-downloading large datasets while preserving continuity in the final elevation surface.</p></li>
+<li><p>No unintended NoData seams remain.</p></li>
+<li><p>Elevation statistics are reasonable (minimum, maximum, and mean).</p></li>
+<li><p>The raster extent fully covers the intended modeling domain.</p></li>
+<li><p>This approach avoids re-downloading large datasets while preserving continuity in the final elevation surface.</p></li>
 </ul>
 </div>
 </details></section>

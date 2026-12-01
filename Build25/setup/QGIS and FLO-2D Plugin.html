@@ -10,10 +10,10 @@
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
-      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../_static/dark_mode_css/dark.css?v=70edf1c7" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=03f7f294" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=dd45fad0" />
 
   
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
@@ -27,7 +27,7 @@
       <script>let toggleOpenOnPrint = 'true';</script>
       <script src="../_static/togglebutton.js?v=b8b12719"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-      <script src="../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
       <script src="../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
       <script src="../_static/dark_mode_js/theme_switcher.js?v=80b0673b"></script>
@@ -67,7 +67,8 @@
 <li class="toctree-l3"><a class="reference internal" href="#step-2-qgis-setup-profile">Step 2: QGIS Setup Profile</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#step-3-install-flo-2d-plugin">Step 3: Install FLO-2D Plugin</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#step-4-recommended-plugins">Step 4: Recommended Plugins</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#setup-older-flo-2d-plugins-not-required">Setup Older FLO-2D Plugins (Not Required)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#step-5-complete-the-qgis-setup">Step 5. Complete the QGIS Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#previous-flo-2d-plugins-not-required">Previous FLO-2D Plugins (Not Required)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="GDS%20and%20Mapper%20Install%20Instructions.html">GDS - Mapper Install Instructions</a></li>
@@ -123,47 +124,47 @@ providing an enhanced modeling experience within a user-friendly environment.</p
 adds Python modules such as <code class="docutils literal notranslate"><span class="pre">h5py</span></code> and <code class="docutils literal notranslate"><span class="pre">netCDF4</span></code>.</p>
 <div class="h3 docutils container">
 <ol class="arabic simple">
-<li><p class="sd-card-text">Download the OSGeo4W Installer</p></li>
+<li><p>Download the OSGeo4W Installer</p></li>
 </ol>
 </div>
 <a href="https://qgis.org/download/" target="_blank" rel="noopener noreferrer">OSGeo4W Installer</a><p class="sd-card-text">Choose the <strong>OSGeo4W Network Installer</strong> for 64-bit Windows.</p>
 <div class="h3 docutils container">
 <ol class="arabic simple" start="2">
-<li><p class="sd-card-text">Launch the Installer</p></li>
+<li><p>Launch the Installer</p></li>
 </ol>
 </div>
 <p class="sd-card-text">Run <code class="docutils literal notranslate"><span class="pre">osgeo4w-setup.exe</span></code> and choose <strong>Express Installation</strong> from the main menu.</p>
 <a class="bordered-img reference internal image-reference" href="../_images/qgisnetwork001.png"><img alt="../_images/qgisnetwork001.png" class="bordered-img" src="../_images/qgisnetwork001.png" style="width: 600px;" /></a>
 <div class="h3 docutils container">
 <ol class="arabic simple" start="3">
-<li><p class="sd-card-text">Select the download site</p></li>
+<li><p>Select the download site</p></li>
 </ol>
 </div>
 <p class="sd-card-text">Choose a download site from the list provided.</p>
 <a class="bordered-img reference internal image-reference" href="../_images/qgisnetwork006.png"><img alt="../_images/qgisnetwork006.png" class="bordered-img" src="../_images/qgisnetwork006.png" style="width: 600px;" /></a>
 <div class="h3 docutils container">
 <ol class="arabic simple" start="4">
-<li><p class="sd-card-text">Select Packages to Install</p></li>
+<li><p>Select Packages to Install</p></li>
 </ol>
 </div>
 <p class="sd-card-text">Enable the following items:</p>
 <ul class="simple">
-<li><p class="sd-card-text"><strong>QGIS</strong> (optional)</p></li>
-<li><p class="sd-card-text"><strong>QGIS</strong></p></li>
-<li><p class="sd-card-text"><strong>GDAL</strong></p></li>
-<li><p class="sd-card-text"><strong>GRASS GIS</strong> (optional)</p></li>
+<li><p><strong>QGIS</strong> (optional)</p></li>
+<li><p><strong>QGIS</strong></p></li>
+<li><p><strong>GDAL</strong></p></li>
+<li><p><strong>GRASS GIS</strong> (optional)</p></li>
 </ul>
 <a class="bordered-img reference internal image-reference" href="../_images/qgisnetwork023.png"><img alt="../_images/qgisnetwork023.png" class="bordered-img" src="../_images/qgisnetwork023.png" style="width: 600px;" /></a>
 <div class="h3 docutils container">
 <ol class="arabic simple" start="5">
-<li><p class="sd-card-text">Accept the Dependencies</p></li>
+<li><p>Accept the Dependencies</p></li>
 </ol>
 </div>
 <p class="sd-card-text">Install the dependencies when prompted.</p>
 <a class="bordered-img reference internal image-reference" href="../_images/qgisnetwork017.png"><img alt="../_images/qgisnetwork017.png" class="bordered-img" src="../_images/qgisnetwork017.png" style="width: 600px;" /></a>
 <div class="h3 docutils container">
 <ol class="arabic simple" start="6">
-<li><p class="sd-card-text">Accept the License Agreements</p></li>
+<li><p>Accept the License Agreements</p></li>
 </ol>
 </div>
 <p class="sd-card-text">Accept the license agreements to continue.</p>
@@ -174,7 +175,7 @@ adds Python modules such as <code class="docutils literal notranslate"><span cla
 <a class="bordered-img reference internal image-reference" href="../_images/qgisnetwork020.png"><img alt="../_images/qgisnetwork020.png" class="bordered-img" src="../_images/qgisnetwork020.png" style="width: 600px;" /></a>
 <div class="h3 docutils container">
 <ol class="arabic simple" start="7">
-<li><p class="sd-card-text">Install Additional Python Modules</p></li>
+<li><p>Install Additional Python Modules</p></li>
 </ol>
 </div>
 <p class="sd-card-text">Run the OSGeo4W Setup program again and select <strong>Advanced Install</strong>.</p>
@@ -189,13 +190,13 @@ Click the <strong>Skip</strong> button to select the latest version for installa
 <p class="sd-card-text">Click <strong>Next</strong> and <strong>Finish</strong> to complete the installation.</p>
 <div class="h3 docutils container">
 <ol class="arabic simple" start="8">
-<li><p class="sd-card-text">Verify Installation</p></li>
+<li><p>Verify Installation</p></li>
 </ol>
 </div>
 <p class="sd-card-text">Search for and select the following packages:</p>
 <ul class="simple">
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">h5py</span></code></p></li>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">netCDF4</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">h5py</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">netCDF4</span></code></p></li>
 </ul>
 <p class="sd-card-text">Run the <strong>OSGeo4W Shell</strong> from the Start Menu.</p>
 <a class="bordered-img reference internal image-reference" href="../_images/qgisnetwork026.png"><img alt="../_images/qgisnetwork026.png" class="bordered-img" src="../_images/qgisnetwork026.png" style="width: 600px;" /></a>
@@ -216,12 +217,12 @@ Click the <strong>Skip</strong> button to select the latest version for installa
 <div><a href="https://download.osgeo.org/qgis/win64/" target="_blank" rel="noopener noreferrer">QGIS Installer Archive</a></div></blockquote>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p class="sd-card-text">The images reference QGIS version 3.34 and 3.28 but the steps are the same for any stand alone version of QGIS.</p>
+<p>The images reference QGIS version 3.34 and 3.28 but the steps are the same for any stand alone version of QGIS.</p>
 </div>
 <a class="bordered-img reference internal image-reference" href="../_images/archive.png"><img alt="../_images/archive.png" class="bordered-img" src="../_images/archive.png" style="width: 600px;" /></a>
 <ol class="arabic simple">
-<li><p class="sd-card-text">Double click the QGIS installer.</p></li>
-<li><p class="sd-card-text">Finish installing with the default settings.</p></li>
+<li><p>Double click the QGIS installer.</p></li>
+<li><p>Finish installing with the default settings.</p></li>
 </ol>
 <a class="bordered-img reference internal image-reference" href="../_images/image88.png"><img alt="../_images/image88.png" class="bordered-img" src="../_images/image88.png" style="width: 600px;" /></a>
 </div>
@@ -317,19 +318,35 @@ This may prevent the plugin from uninstalling, updating, or overwriting files du
 </li>
 </ol>
 <a class="bordered-img reference internal image-reference" href="../_images/image15.gif"><img alt="../_images/image15.gif" class="bordered-img" src="../_images/image15.gif" style="width: 600px;" /></a>
-<p>This concludes the installation and setup.  Please restart QGIS to save the profile.
-Tutorial data is located here:</p>
-<p><code class="docutils literal notranslate"><span class="pre">C:\Users\Public\Documents\FLO-2D</span> <span class="pre">PRO</span> <span class="pre">Documentation\Example</span> <span class="pre">Projects\QGIS</span> <span class="pre">Tutorials</span></code></p>
-<a class="bordered-img reference internal image-reference" href="../_images/image94.png"><img alt="../_images/image94.png" class="bordered-img" src="../_images/image94.png" style="width: 600px;" /></a>
 </section>
-<section id="setup-older-flo-2d-plugins-not-required">
-<h2>Setup Older FLO-2D Plugins (Not Required)<a class="headerlink" href="#setup-older-flo-2d-plugins-not-required" title="Link to this heading"></a></h2>
-<p>Older versions of the FLO-2D Plugin can be downloaded from the following link:</p>
-<blockquote>
-<div><a href="https://flo-2d.com/qgis-plugin/" target="_blank" rel="noopener noreferrer">Download FLO-2D Plugin</a></div></blockquote>
-<div class="admonition note">
+<section id="step-5-complete-the-qgis-setup">
+<h2>Step 5. Complete the QGIS Setup<a class="headerlink" href="#step-5-complete-the-qgis-setup" title="Link to this heading"></a></h2>
+<p>The FLO-2D Plugin installation and QGIS configuration are now complete.</p>
+<ol class="arabic simple">
+<li><p><strong>Close QGIS</strong> to save the new QGIS User Profile and its settings.</p></li>
+<li><p><strong>Restart QGIS</strong> using the newly configured profile.</p></li>
+<li><p>Confirm that the FLO-2D Plugin toolbar is available.</p></li>
+<li><p>Open the FLO-2D tutorial projects to begin learning the modeling workflow.</p></li>
+</ol>
+<p><strong>Tutorial Project Files</strong></p>
+<p>The FLO-2D installation includes example projects and supporting data in the following folder:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>C:\Users\Public\Documents\FLO-2D PRO Documentation\Example Projects\QGIS Tutorials
+</pre></div>
+</div>
+<a class="bordered-img reference internal image-reference" href="../_images/image94.png"><img alt="../_images/image94.png" class="bordered-img" src="../_images/image94.png" style="width: 600px;" /></a>
+<p><strong>Online Tutorials</strong></p>
+<p>Step-by-step tutorials and modeling exercises are available in the <a class="reference internal" href="../tutorials/index.html"><span class="doc">FLO-2D Tutorials</span></a>.</p>
+<p>These tutorials provide instructions for creating, running, and reviewing FLO-2D models in QGIS.</p>
+</section>
+<section id="previous-flo-2d-plugins-not-required">
+<h2>Previous FLO-2D Plugins (Not Required)<a class="headerlink" href="#previous-flo-2d-plugins-not-required" title="Link to this heading"></a></h2>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Open Instructions</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Previous versions of the FLO-2D Plugin can be downloaded from the following link:</p>
+<a href="https://flo-2d.com/qgis-plugin/" target="_blank" rel="noopener noreferrer">Download FLO-2D Plugin</a><div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>A dedicated QGIS User Profile is recommended when working with older versions of the FLO-2D Plugin.</p>
+<p>A dedicated QGIS User Profile is recommended when working with previous versions of the FLO-2D Plugin.</p>
 </div>
 <ol class="arabic simple">
 <li><p>Open QGIS and access the <strong>Settings</strong> menu.</p></li>
@@ -349,10 +366,11 @@ Tutorial data is located here:</p>
 <a class="bordered-img reference internal image-reference" href="../_images/qgisplugin007.png"><img alt="../_images/qgisplugin007.png" class="bordered-img" src="../_images/qgisplugin007.png" style="width: 600px;" /></a>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The FLO-2D plugin toolbar now reflects version 0.10.115.</p>
+<p>The FLO-2D Plugin toolbar now reflects version 0.10.115.</p>
 </div>
-<p>Return to <a class="reference internal" href="#flo2d-plugin-step"><span class="std std-ref">Step 2</span></a> to complete the QGIS setup and install any additional required plugins.</p>
-</section>
+<p class="sd-card-text">Return to <a class="reference internal" href="#flo2d-plugin-step"><span class="std std-ref">Step 2</span></a> to complete the QGIS setup and install any additional required plugins.</p>
+</div>
+</details></section>
 </section>
 
 

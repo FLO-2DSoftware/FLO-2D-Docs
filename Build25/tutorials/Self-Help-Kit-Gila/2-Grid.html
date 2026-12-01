@@ -10,10 +10,10 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=03f7f294" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=dd45fad0" />
 
   
     <link rel="shortcut icon" href="../../_static/favicon.ico"/>
@@ -27,7 +27,7 @@
       <script>let toggleOpenOnPrint = 'true';</script>
       <script src="../../_static/togglebutton.js?v=b8b12719"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
       <script src="../../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
       <script src="../../_static/dark_mode_js/theme_switcher.js?v=80b0673b"></script>
@@ -89,7 +89,6 @@
 <li class="toctree-l3"><a class="reference internal" href="10-Troubleshooting.html#faq-webinar">FAQ - Webinar</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../afma-prereq/index.html">AFMA 2026 Pre-Requisite Workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../GeoPackage/index.html">GeoPackage Tools &amp; Tips</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hydrowkshp/index.html">Hydrologic Mapping and Data Access Workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Tailings/index.html">Tailings Dam Modeling Tutorial</a></li>
@@ -381,24 +380,24 @@ following SQL query:</p>
 </div>
 <p class="sd-card-text"><strong>Query Explanation:</strong></p>
 <ul class="simple">
-<li><p class="sd-card-text"><cite>MIN(n_value)</cite>: Returns the <strong>minimum</strong> roughness value.</p></li>
-<li><p class="sd-card-text"><cite>MAX(n_value)</cite>: Returns the <strong>maximum</strong> roughness value.</p></li>
-<li><p class="sd-card-text"><cite>AVG(n_value)</cite>: Computes the <strong>mean</strong> roughness value.</p></li>
-<li><p class="sd-card-text"><cite>SUM(n_value)</cite>: Returns the <strong>sum</strong> of all roughness values.</p></li>
-<li><p class="sd-card-text"><cite>COUNT(n_value)</cite>: Counts the <strong>total number of records</strong>.</p></li>
-<li><p class="sd-card-text"><cite>variance</cite>: Computes the <strong>variance</strong> of <cite>n_value</cite>.</p></li>
-<li><p class="sd-card-text"><cite>std_dev</cite>: Computes the <strong>standard deviation</strong>.</p></li>
+<li><p><cite>MIN(n_value)</cite>: Returns the <strong>minimum</strong> roughness value.</p></li>
+<li><p><cite>MAX(n_value)</cite>: Returns the <strong>maximum</strong> roughness value.</p></li>
+<li><p><cite>AVG(n_value)</cite>: Computes the <strong>mean</strong> roughness value.</p></li>
+<li><p><cite>SUM(n_value)</cite>: Returns the <strong>sum</strong> of all roughness values.</p></li>
+<li><p><cite>COUNT(n_value)</cite>: Counts the <strong>total number of records</strong>.</p></li>
+<li><p><cite>variance</cite>: Computes the <strong>variance</strong> of <cite>n_value</cite>.</p></li>
+<li><p><cite>std_dev</cite>: Computes the <strong>standard deviation</strong>.</p></li>
 </ul>
 <p class="sd-card-text"><strong>Executing the Query in QGIS:</strong></p>
 <ol class="arabic simple">
-<li><p class="sd-card-text">Right-click the <strong>grid</strong> table and select <strong>Execute SQL</strong>.</p></li>
-<li><p class="sd-card-text">Paste the SQL query into the query editor.</p></li>
-<li><p class="sd-card-text">Click <strong>Run</strong> to execute the query and display the results.</p></li>
+<li><p>Right-click the <strong>grid</strong> table and select <strong>Execute SQL</strong>.</p></li>
+<li><p>Paste the SQL query into the query editor.</p></li>
+<li><p>Click <strong>Run</strong> to execute the query and display the results.</p></li>
 </ol>
 <img alt="../../_images/shg02_028.png" src="../../_images/shg02_028.png" />
 <div class="admonition hint">
 <p class="admonition-title">Hint</p>
-<p class="sd-card-text">Using SQL processing is a more efficient method for analyzing data in GeoPackages. Large grids (over 1 million
+<p>Using SQL processing is a more efficient method for analyzing data in GeoPackages. Large grids (over 1 million
 cells) may experience performance issues when using QGIS table joins and table tools. SQL-based queries operate
 directly on the database without requiring additional memory allocation, making them significantly faster.</p>
 </div>
@@ -416,7 +415,7 @@ directly on the database without requiring additional memory allocation, making 
 <img alt="../../_images/shg02_033.png" src="../../_images/shg02_033.png" />
 <div class="admonition hint">
 <p class="admonition-title">Hint</p>
-<p class="sd-card-text">The <strong>Quick Run</strong> feature executes <strong>FLOPRO.EXE</strong> validation checks. If the model starts, the verification
+<p>The <strong>Quick Run</strong> feature executes <strong>FLOPRO.EXE</strong> validation checks. If the model starts, the verification
 process has passed. For additional information on ASCII data files used by the <strong>FLOPRO.EXE</strong> engine, refer to
 the accompanying <strong>YouTube tutorial</strong>.</p>
 </div>
@@ -428,7 +427,7 @@ the accompanying <strong>YouTube tutorial</strong>.</p>
 title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media;
 gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="admonition note">
 <p class="admonition-title">Note</p>
-<p class="sd-card-text">The Self-Help Tutorial does not require a license.  Use the Demo-Engine as shown in the video to take this
+<p>The Self-Help Tutorial does not require a license.  Use the Demo-Engine as shown in the video to take this
 tutorial with a demo version of the software.</p>
 </div>
 </div>

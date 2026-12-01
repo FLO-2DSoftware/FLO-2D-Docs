@@ -10,10 +10,10 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=03f7f294" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=dd45fad0" />
 
   
     <link rel="shortcut icon" href="../../_static/favicon.ico"/>
@@ -27,7 +27,7 @@
       <script>let toggleOpenOnPrint = 'true';</script>
       <script src="../../_static/togglebutton.js?v=b8b12719"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
       <script src="../../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
       <script src="../../_static/dark_mode_js/theme_switcher.js?v=80b0673b"></script>
@@ -88,7 +88,6 @@
 <li class="toctree-l3"><a class="reference internal" href="10-Troubleshooting.html#faq-webinar">FAQ - Webinar</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../afma-prereq/index.html">AFMA 2026 Pre-Requisite Workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../GeoPackage/index.html">GeoPackage Tools &amp; Tips</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hydrowkshp/index.html">Hydrologic Mapping and Data Access Workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Tailings/index.html">Tailings Dam Modeling Tutorial</a></li>
@@ -331,35 +330,35 @@ Choose the <strong>first pattern</strong> from the list.</p></li>
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Step 4: Sample a Rainfall Raster (Optional)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <ul>
-<li><p class="sd-card-text"><strong>NOAA Atlas 14 rainfall raster</strong> cab be used to apply <strong>spatially variable rainfall</strong> as described in the following steps.</p>
+<li><p><strong>NOAA Atlas 14 rainfall raster</strong> cab be used to apply <strong>spatially variable rainfall</strong> as described in the following steps.</p>
 <ul class="simple">
-<li><p class="sd-card-text">Drag the <strong>24-hour rainfall raster</strong> into QGIS.</p></li>
-<li><p class="sd-card-text">Right-click the layer &gt; <strong>Zoom to Layer</strong>.</p></li>
-<li><p class="sd-card-text">Check the data: it should be in inches and match the coordinate system in use.</p></li>
+<li><p>Drag the <strong>24-hour rainfall raster</strong> into QGIS.</p></li>
+<li><p>Right-click the layer &gt; <strong>Zoom to Layer</strong>.</p></li>
+<li><p>Check the data: it should be in inches and match the coordinate system in use.</p></li>
 </ul>
 <blockquote>
 <div><img alt="../../_images/shg_hydro023.png" src="../../_images/shg_hydro023.png" />
 </div></blockquote>
 </li>
-<li><p class="sd-card-text">To apply the raster:</p>
+<li><p>To apply the raster:</p>
 <ul class="simple">
-<li><p class="sd-card-text">Go to the <strong>Rain Editor</strong>.</p></li>
-<li><p class="sd-card-text">Check <strong>Sample from Raster</strong>.</p></li>
+<li><p>Go to the <strong>Rain Editor</strong>.</p></li>
+<li><p>Check <strong>Sample from Raster</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro024.png" src="../../_images/shg_hydro024.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Select <strong>NOAA Atlas 14 rainfall</strong> raster file.</p></li>
-<li><p class="sd-card-text">Leave <strong>“Fill NoData”</strong> unchecked if not needed.</p></li>
-<li><p class="sd-card-text">Click <strong>OK</strong> and confirm.</p></li>
+<li><p>Select <strong>NOAA Atlas 14 rainfall</strong> raster file.</p></li>
+<li><p>Leave <strong>“Fill NoData”</strong> unchecked if not needed.</p></li>
+<li><p>Click <strong>OK</strong> and confirm.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro025.png" src="../../_images/shg_hydro025.png" />
 </li>
-<li><p class="sd-card-text">QGIS will now <strong>sample rainfall values</strong> from the raster to each grid element based on spatial location.</p></li>
+<li><p>QGIS will now <strong>sample rainfall values</strong> from the raster to each grid element based on spatial location.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro026.png" src="../../_images/shg_hydro026.png" />
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p class="sd-card-text">The sampling uses the centroid of each grid element and computes a <strong>point reduction factor</strong>
+<p>The sampling uses the centroid of each grid element and computes a <strong>point reduction factor</strong>
 based on the maximum raster value. It is <strong>not</strong> a depth-area reduction, but rather a <strong>point-based</strong>
 rainfall adjustment.</p>
 </div>
@@ -397,28 +396,28 @@ gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cro
 including the 2018 and 2023 Flood Control District methods and the SSURGO/OSM-based method.
 It covers how to set global parameters, apply land use and soil data, and export Green-Ampt data files.</p>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 1: Set Global Parameters</p>
+<p>Step 1: Set Global Parameters</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Open the <strong>Global Infiltration</strong> tool.</p></li>
+<li><p>Open the <strong>Global Infiltration</strong> tool.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro030.png" src="../../_images/shg_hydro030.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Check <strong>Green-Ampt</strong>.</p></li>
+<li><p>Check <strong>Green-Ampt</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro031.png" src="../../_images/shg_hydro031.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Click <strong>OK</strong>.</p></li>
+<li><p>Click <strong>OK</strong>.</p></li>
 </ul>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 2: Load Land Use and Soil Shapefiles</p>
+<p>Step 2: Load Land Use and Soil Shapefiles</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Add land use and soil shapefiles (e.g., 2018 or 2023 Maricopa County).</p></li>
+<li><p>Add land use and soil shapefiles (e.g., 2018 or 2023 Maricopa County).</p></li>
 </ul>
 <img alt="../../_images/shg_hydro032.png" src="../../_images/shg_hydro032.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Inspect attributes such as:
+<li><p>Inspect attributes such as:
 - <code class="docutils literal notranslate"><span class="pre">initial</span> <span class="pre">abstraction</span></code>, <code class="docutils literal notranslate"><span class="pre">impervious</span></code>, <code class="docutils literal notranslate"><span class="pre">initial</span> <span class="pre">saturation</span></code>
 - <code class="docutils literal notranslate"><span class="pre">hydraulic</span> <span class="pre">conductivity</span> <span class="pre">(XKsat)</span></code>, <code class="docutils literal notranslate"><span class="pre">soil</span> <span class="pre">depth</span></code>
 - <code class="docutils literal notranslate"><span class="pre">DTheta</span> <span class="pre">dry</span></code>, <code class="docutils literal notranslate"><span class="pre">DTheta</span> <span class="pre">normal</span></code>, <code class="docutils literal notranslate"><span class="pre">Psif</span></code></p></li>
@@ -428,37 +427,37 @@ It covers how to set global parameters, apply land use and soil data, and export
 <span class="sd-summary-text">Step 3 (Option 1): Use the 2018 Method</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <blockquote>
 <div><ul class="simple">
-<li><p class="sd-card-text">Run <strong>Green-Ampt Calculator</strong> (2018 version).</p></li>
+<li><p>Run <strong>Green-Ampt Calculator</strong> (2018 version).</p></li>
 </ul>
 </div></blockquote>
 <img alt="../../_images/shg_hydro033.png" src="../../_images/shg_hydro033.png" />
 <ul>
-<li><p class="sd-card-text">Input Fields:</p>
+<li><p>Input Fields:</p>
 <ul class="simple">
-<li><p class="sd-card-text">Soil Layer: <code class="docutils literal notranslate"><span class="pre">XKsat</span></code>, <code class="docutils literal notranslate"><span class="pre">RockOutcrop</span></code>, <code class="docutils literal notranslate"><span class="pre">SoilDepth</span></code></p></li>
-<li><p class="sd-card-text">Land Use: <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Saturation</span></code>, <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Abstraction</span></code>, <code class="docutils literal notranslate"><span class="pre">Impervious</span></code></p></li>
-<li><p class="sd-card-text">Leave <code class="docutils literal notranslate"><span class="pre">Vegetative</span> <span class="pre">Cover</span></code> unchecked.</p></li>
+<li><p>Soil Layer: <code class="docutils literal notranslate"><span class="pre">XKsat</span></code>, <code class="docutils literal notranslate"><span class="pre">RockOutcrop</span></code>, <code class="docutils literal notranslate"><span class="pre">SoilDepth</span></code></p></li>
+<li><p>Land Use: <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Saturation</span></code>, <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Abstraction</span></code>, <code class="docutils literal notranslate"><span class="pre">Impervious</span></code></p></li>
+<li><p>Leave <code class="docutils literal notranslate"><span class="pre">Vegetative</span> <span class="pre">Cover</span></code> unchecked.</p></li>
 </ul>
 </li>
-<li><p class="sd-card-text">Click <strong>OK</strong> to calculate.</p></li>
-<li><p class="sd-card-text">Review the 2018 Manual Settings:</p>
+<li><p>Click <strong>OK</strong> to calculate.</p></li>
+<li><p>Review the 2018 Manual Settings:</p>
 <ul class="simple">
-<li><p class="sd-card-text">2018 method derives <code class="docutils literal notranslate"><span class="pre">Psif</span></code> and <code class="docutils literal notranslate"><span class="pre">DTheta</span></code> from XKsat.</p></li>
-<li><p class="sd-card-text">Uses area-weighted averages (no log scaling).</p></li>
-<li><p class="sd-card-text">Global and local infiltration data will be stored in <code class="docutils literal notranslate"><span class="pre">INFIL.DAT</span></code>.</p></li>
+<li><p>2018 method derives <code class="docutils literal notranslate"><span class="pre">Psif</span></code> and <code class="docutils literal notranslate"><span class="pre">DTheta</span></code> from XKsat.</p></li>
+<li><p>Uses area-weighted averages (no log scaling).</p></li>
+<li><p>Global and local infiltration data will be stored in <code class="docutils literal notranslate"><span class="pre">INFIL.DAT</span></code>.</p></li>
 </ul>
 </li>
-<li><p class="sd-card-text">Step 5: Export Infiltration Data</p>
+<li><p>Step 5: Export Infiltration Data</p>
 <ul class="simple">
-<li><p class="sd-card-text">Ensure <strong>Infiltration Switch</strong> is ON in <strong>Control Parameters</strong>.</p></li>
+<li><p>Ensure <strong>Infiltration Switch</strong> is ON in <strong>Control Parameters</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro034.png" src="../../_images/shg_hydro034.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Click <strong>Export DAT Files</strong>.</p></li>
+<li><p>Click <strong>Export DAT Files</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro035.png" src="../../_images/shg_hydro035.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Export only <code class="docutils literal notranslate"><span class="pre">INFILTRATION</span></code> and <code class="docutils literal notranslate"><span class="pre">CONT.DAT</span></code>.</p></li>
+<li><p>Export only <code class="docutils literal notranslate"><span class="pre">INFILTRATION</span></code> and <code class="docutils literal notranslate"><span class="pre">CONT.DAT</span></code>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro036.png" src="../../_images/shg_hydro036.png" />
 </li>
@@ -468,74 +467,74 @@ It covers how to set global parameters, apply land use and soil data, and export
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Step 3 (Option 2): Use the 2023 Method</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <ul class="simple">
-<li><p class="sd-card-text">Switch calculator to use 2023 soil shapefile.</p></li>
+<li><p>Switch calculator to use 2023 soil shapefile.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro037.png" src="../../_images/shg_hydro037.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Input Fields:</p>
+<li><p>Input Fields:</p>
 <ul>
-<li><p class="sd-card-text">Soil Layer: <code class="docutils literal notranslate"><span class="pre">XKsat</span></code>, <code class="docutils literal notranslate"><span class="pre">RockOutcrop</span></code>, <code class="docutils literal notranslate"><span class="pre">SoilDepth</span></code>, <code class="docutils literal notranslate"><span class="pre">DTheta</span> <span class="pre">Normal</span></code>, <code class="docutils literal notranslate"><span class="pre">DTheta</span> <span class="pre">Dry</span></code>, <code class="docutils literal notranslate"><span class="pre">Psif</span></code></p></li>
-<li><p class="sd-card-text">Land Use: <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Saturation</span></code>, <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Abstraction</span></code>, <code class="docutils literal notranslate"><span class="pre">Impervious</span></code></p></li>
+<li><p>Soil Layer: <code class="docutils literal notranslate"><span class="pre">XKsat</span></code>, <code class="docutils literal notranslate"><span class="pre">RockOutcrop</span></code>, <code class="docutils literal notranslate"><span class="pre">SoilDepth</span></code>, <code class="docutils literal notranslate"><span class="pre">DTheta</span> <span class="pre">Normal</span></code>, <code class="docutils literal notranslate"><span class="pre">DTheta</span> <span class="pre">Dry</span></code>, <code class="docutils literal notranslate"><span class="pre">Psif</span></code></p></li>
+<li><p>Land Use: <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Saturation</span></code>, <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Abstraction</span></code>, <code class="docutils literal notranslate"><span class="pre">Impervious</span></code></p></li>
 </ul>
 </li>
-<li><p class="sd-card-text">Leave <code class="docutils literal notranslate"><span class="pre">Vegetative</span> <span class="pre">Cover</span></code> unchecked.</p></li>
-<li><p class="sd-card-text">2023 method uses:</p></li>
-<li><p class="sd-card-text">Log area average for XKsat and Psif</p></li>
-<li><p class="sd-card-text">Intersected DTheta from land use-soil overlay</p></li>
-<li><p class="sd-card-text">Maximum impervious value from both layers</p></li>
+<li><p>Leave <code class="docutils literal notranslate"><span class="pre">Vegetative</span> <span class="pre">Cover</span></code> unchecked.</p></li>
+<li><p>2023 method uses:</p></li>
+<li><p>Log area average for XKsat and Psif</p></li>
+<li><p>Intersected DTheta from land use-soil overlay</p></li>
+<li><p>Maximum impervious value from both layers</p></li>
 </ul>
 </div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Step 3 (Option 3): Use SSURGO and OpenStreetMap Data</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <ul class="simple">
-<li><p class="sd-card-text">Use <strong>SSURGO Downloader</strong> to get soil components:</p>
+<li><p>Use <strong>SSURGO Downloader</strong> to get soil components:</p>
 <ul>
-<li><p class="sd-card-text">Horizon, Fragmentation, Component layers</p></li>
+<li><p>Horizon, Fragmentation, Component layers</p></li>
 </ul>
 </li>
 </ul>
 <img alt="../../_images/shg_hydro038.png" src="../../_images/shg_hydro038.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Use <strong>OSM Downloader</strong> to generate land use polygons:</p>
+<li><p>Use <strong>OSM Downloader</strong> to generate land use polygons:</p>
 <ul>
-<li><p class="sd-card-text">Raster images are vectorized based on color mapping.</p></li>
+<li><p>Raster images are vectorized based on color mapping.</p></li>
 </ul>
 </li>
 </ul>
 <img alt="../../_images/shg_hydro039.png" src="../../_images/shg_hydro039.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Calculator reads attributes:</p>
+<li><p>Calculator reads attributes:</p>
 <ul>
-<li><p class="sd-card-text">Land Use: <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Saturation</span></code>, <code class="docutils literal notranslate"><span class="pre">Impervious</span></code>, <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Abstraction</span></code></p></li>
-<li><p class="sd-card-text">Soil: <code class="docutils literal notranslate"><span class="pre">XKsat</span></code>, <code class="docutils literal notranslate"><span class="pre">Soil</span> <span class="pre">Depth</span></code>, <code class="docutils literal notranslate"><span class="pre">DTheta</span></code>, <code class="docutils literal notranslate"><span class="pre">Psif</span></code></p></li>
+<li><p>Land Use: <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Saturation</span></code>, <code class="docutils literal notranslate"><span class="pre">Impervious</span></code>, <code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Abstraction</span></code></p></li>
+<li><p>Soil: <code class="docutils literal notranslate"><span class="pre">XKsat</span></code>, <code class="docutils literal notranslate"><span class="pre">Soil</span> <span class="pre">Depth</span></code>, <code class="docutils literal notranslate"><span class="pre">DTheta</span></code>, <code class="docutils literal notranslate"><span class="pre">Psif</span></code></p></li>
 </ul>
 </li>
 </ul>
 <img alt="../../_images/shg_hydro040.png" src="../../_images/shg_hydro040.png" />
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 8: Verify Infiltration Attributes</p>
+<p>Step 8: Verify Infiltration Attributes</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Enable <strong>Advanced Layers</strong> in <strong>FLO-2D Settings</strong>.</p></li>
+<li><p>Enable <strong>Advanced Layers</strong> in <strong>FLO-2D Settings</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro041.png" src="../../_images/shg_hydro041.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Review attributes in <strong>infiltration_results</strong>:</p>
+<li><p>Review attributes in <strong>infiltration_results</strong>:</p>
 <ul>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">Hydraulic</span> <span class="pre">Conductivity</span></code></p></li>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">Soil</span> <span class="pre">Suction</span></code></p></li>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">DTheta</span></code></p></li>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Abstraction</span></code></p></li>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">Impervious</span></code></p></li>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">Soil</span> <span class="pre">Depth</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Hydraulic</span> <span class="pre">Conductivity</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Soil</span> <span class="pre">Suction</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DTheta</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Initial</span> <span class="pre">Abstraction</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Impervious</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Soil</span> <span class="pre">Depth</span></code></p></li>
 </ul>
 </li>
 </ul>
 <img alt="../../_images/shg_hydro042.png" src="../../_images/shg_hydro042.png" />
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p class="sd-card-text">Always <strong>re-sort by FID</strong> before export to avoid misaligned data rows.</p>
+<p>Always <strong>re-sort by FID</strong> before export to avoid misaligned data rows.</p>
 </div>
 </div>
 </details></div>
@@ -545,135 +544,135 @@ It covers how to set global parameters, apply land use and soil data, and export
 <iframe width="560" height="315" src="https://www.youtube.com/embed/thLVZaBdGT0?si=xrzdoZUKB4fLUB7m"
 title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media;
 gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="h3 docutils container">
-<p class="sd-card-text">Step 1: Generate Curve Number Layer</p>
+<p>Step 1: Generate Curve Number Layer</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Open the <strong>Curve Number Generator</strong> from the <strong>Toolbox</strong>.</p></li>
+<li><p>Open the <strong>Curve Number Generator</strong> from the <strong>Toolbox</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro043.png" src="../../_images/shg_hydro043.png" />
 <ul class="simple">
-<li><p class="sd-card-text">This downloads and intersects:</p>
+<li><p>This downloads and intersects:</p>
 <ul>
-<li><p class="sd-card-text"><strong>NLCD</strong> land cover data</p></li>
-<li><p class="sd-card-text"><strong>SSURGO</strong> soil data</p></li>
+<li><p><strong>NLCD</strong> land cover data</p></li>
+<li><p><strong>SSURGO</strong> soil data</p></li>
 </ul>
 </li>
-<li><p class="sd-card-text">Set outputs to <strong>Temporary Layers</strong>, except save the final Curve Number layer.</p></li>
+<li><p>Set outputs to <strong>Temporary Layers</strong>, except save the final Curve Number layer.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro044.png" src="../../_images/shg_hydro044.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Click <strong>Run</strong> to create your composite Curve Number layer.</p></li>
+<li><p>Click <strong>Run</strong> to create your composite Curve Number layer.</p></li>
 </ul>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 2: Inspect Generated Layers</p>
+<p>Step 2: Inspect Generated Layers</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">You’ll see several layers:</p>
+<li><p>You’ll see several layers:</p>
 <ul>
-<li><p class="sd-card-text"><strong>Soils layer</strong> (SSURGO)</p></li>
-<li><p class="sd-card-text"><strong>Impervious surface raster</strong> from NLCD</p></li>
-<li><p class="sd-card-text"><strong>Land cover classification</strong></p></li>
-<li><p class="sd-card-text"><strong>Final Curve Number layer</strong></p></li>
+<li><p><strong>Soils layer</strong> (SSURGO)</p></li>
+<li><p><strong>Impervious surface raster</strong> from NLCD</p></li>
+<li><p><strong>Land cover classification</strong></p></li>
+<li><p><strong>Final Curve Number layer</strong></p></li>
 </ul>
 </li>
 </ul>
 <img alt="../../_images/shg_hydro045.png" src="../../_images/shg_hydro045.png" />
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p class="sd-card-text">Use the <strong>Identify Features</strong> tool to inspect pixel values, such as percent impervious or land class
+<p>Use the <strong>Identify Features</strong> tool to inspect pixel values, such as percent impervious or land class
 (e.g., “Developed, Open Space”).</p>
 </div>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 3: Edit Curve Number Values</p>
+<p>Step 3: Edit Curve Number Values</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Open the <strong>Attribute Table</strong> of the Curve Number layer.</p></li>
-<li><p class="sd-card-text">Use <strong>field calculator</strong> or manual selection to edit curve numbers.</p></li>
-<li><p class="sd-card-text">Example: Select polygons with Curve Number &lt; 63 and update to 63.</p></li>
+<li><p>Open the <strong>Attribute Table</strong> of the Curve Number layer.</p></li>
+<li><p>Use <strong>field calculator</strong> or manual selection to edit curve numbers.</p></li>
+<li><p>Example: Select polygons with Curve Number &lt; 63 and update to 63.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro046.png" src="../../_images/shg_hydro046.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Save edits and close the attribute table.</p></li>
+<li><p>Save edits and close the attribute table.</p></li>
 </ul>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 4: Apply Curve Number to Grid</p>
+<p>Step 4: Apply Curve Number to Grid</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Open <strong>Infiltration Editor</strong> &gt; <strong>Global Infiltration</strong>.</p></li>
-<li><p class="sd-card-text">Choose <strong>Curve Number</strong> as your method.</p></li>
+<li><p>Open <strong>Infiltration Editor</strong> &gt; <strong>Global Infiltration</strong>.</p></li>
+<li><p>Choose <strong>Curve Number</strong> as your method.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro047.png" src="../../_images/shg_hydro047.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Click <strong>OK</strong>.</p></li>
-<li><p class="sd-card-text">Now go to <strong>Calculate Curve Number</strong>:</p>
+<li><p>Click <strong>OK</strong>.</p></li>
+<li><p>Now go to <strong>Calculate Curve Number</strong>:</p>
 <ul>
-<li><p class="sd-card-text">Select the <strong>Curve Number layer</strong></p></li>
-<li><p class="sd-card-text">Choose the correct field</p></li>
-<li><p class="sd-card-text">Apply values to the grid.</p></li>
+<li><p>Select the <strong>Curve Number layer</strong></p></li>
+<li><p>Choose the correct field</p></li>
+<li><p>Apply values to the grid.</p></li>
 </ul>
 </li>
 </ul>
 <img alt="../../_images/shg_hydro048.png" src="../../_images/shg_hydro048.png" />
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 5: Export Infiltration Data</p>
+<p>Step 5: Export Infiltration Data</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Enable the <strong>Infiltration Switch</strong> in <strong>Control Parameters</strong>.</p></li>
+<li><p>Enable the <strong>Infiltration Switch</strong> in <strong>Control Parameters</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro034.png" src="../../_images/shg_hydro034.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Save your control settings.</p></li>
-<li><p class="sd-card-text">Go to <strong>Export DAT Files</strong>.</p></li>
+<li><p>Save your control settings.</p></li>
+<li><p>Go to <strong>Export DAT Files</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro035.png" src="../../_images/shg_hydro035.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Select only <strong>Infiltration</strong> and export.</p></li>
+<li><p>Select only <strong>Infiltration</strong> and export.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro036.png" src="../../_images/shg_hydro036.png" />
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">INFIL.DAT</span></code> will include:
+<p><code class="docutils literal notranslate"><span class="pre">INFIL.DAT</span></code> will include:
 - Switch = <code class="docutils literal notranslate"><span class="pre">2</span></code> for Curve Number method
 - Global values (optional)
 - Local values per grid element</p>
 </div>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 6: Optional - Rasterize Curve Number</p>
+<p>Step 6: Optional - Rasterize Curve Number</p>
 </div>
 <p class="sd-card-text">If the Curve Number polygon layer is too complex or fragmented:</p>
 <ul class="simple">
-<li><p class="sd-card-text">Open <strong>Rasterize Vector to Raster</strong> from the <strong>Processing Toolbox</strong>.</p></li>
+<li><p>Open <strong>Rasterize Vector to Raster</strong> from the <strong>Processing Toolbox</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro049.png" src="../../_images/shg_hydro049.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Input:</p>
+<li><p>Input:</p>
 <ul>
-<li><p class="sd-card-text">Layer: Curve Number shapefile</p></li>
-<li><p class="sd-card-text">Field: Curve Number</p></li>
-<li><p class="sd-card-text">Cell size: <code class="docutils literal notranslate"><span class="pre">30</span> <span class="pre">x</span> <span class="pre">30</span></code></p></li>
-<li><p class="sd-card-text">Extent: Match your FLO-2D grid layer</p></li>
-<li><p class="sd-card-text">No Data value: <code class="docutils literal notranslate"><span class="pre">-9999</span></code></p></li>
+<li><p>Layer: Curve Number shapefile</p></li>
+<li><p>Field: Curve Number</p></li>
+<li><p>Cell size: <code class="docutils literal notranslate"><span class="pre">30</span> <span class="pre">x</span> <span class="pre">30</span></code></p></li>
+<li><p>Extent: Match your FLO-2D grid layer</p></li>
+<li><p>No Data value: <code class="docutils literal notranslate"><span class="pre">-9999</span></code></p></li>
 </ul>
 </li>
 </ul>
 <img alt="../../_images/shg_hydro050.png" src="../../_images/shg_hydro050.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Save output raster and click <strong>Run</strong>.</p></li>
+<li><p>Save output raster and click <strong>Run</strong>.</p></li>
 </ul>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 7: Use Raster Calculator (Alternative Method)</p>
+<p>Step 7: Use Raster Calculator (Alternative Method)</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Open <strong>Infiltration Editor</strong> &gt; <strong>Curve Number from Raster</strong>.</p></li>
-<li><p class="sd-card-text">Select your rasterized Curve Number layer.</p></li>
+<li><p>Open <strong>Infiltration Editor</strong> &gt; <strong>Curve Number from Raster</strong>.</p></li>
+<li><p>Select your rasterized Curve Number layer.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro051.png" src="../../_images/shg_hydro051.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Click <strong>OK</strong> to apply sampled values.</p></li>
+<li><p>Click <strong>OK</strong> to apply sampled values.</p></li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p class="sd-card-text">Raster sampling uses the <strong>centroid</strong> of each grid element to pull the value and applies a <strong>point-based reduction</strong>.</p>
+<p>Raster sampling uses the <strong>centroid</strong> of each grid element to pull the value and applies a <strong>point-based reduction</strong>.</p>
 </div>
 </div>
 </details><details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
@@ -682,120 +681,120 @@ gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cro
 <iframe width="560" height="315" src="https://www.youtube.com/embed/SgvLq0CCJFc?si=SnC1Au5xSzV6C_QQ"
 title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media;
 gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="h3 docutils container">
-<p class="sd-card-text">Step 1: Prepare Horton Shapefile</p>
+<p>Step 1: Prepare Horton Shapefile</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">If you don’t have Horton data, you can estimate it by comparing with SCS Curve Number values.</p></li>
-<li><p class="sd-card-text">Create a shapefile with estimated Horton parameters.</p></li>
-<li><p class="sd-card-text">Add this shapefile to QGIS and place it in the <strong>External Layers</strong> group.</p></li>
+<li><p>If you don’t have Horton data, you can estimate it by comparing with SCS Curve Number values.</p></li>
+<li><p>Create a shapefile with estimated Horton parameters.</p></li>
+<li><p>Add this shapefile to QGIS and place it in the <strong>External Layers</strong> group.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro052.png" src="../../_images/shg_hydro052.png" />
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 2: Add Unique Name Field</p>
+<p>Step 2: Add Unique Name Field</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Open the <strong>Attribute Table</strong> and toggle editing.</p></li>
-<li><p class="sd-card-text">Add a new field named <code class="docutils literal notranslate"><span class="pre">name</span></code> (type: String).</p></li>
+<li><p>Open the <strong>Attribute Table</strong> and toggle editing.</p></li>
+<li><p>Add a new field named <code class="docutils literal notranslate"><span class="pre">name</span></code> (type: String).</p></li>
 </ul>
 <img alt="../../_images/shg_hydro053.png" src="../../_images/shg_hydro053.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Use the <strong>Expression Editor</strong> to generate unique IDs:</p>
+<li><p>Use the <strong>Expression Editor</strong> to generate unique IDs:</p>
 <ul>
-<li><p class="sd-card-text">Use <cite>concat(‘Horton-’, &#64;row_number)</cite> to fill the field.</p></li>
+<li><p>Use <cite>concat(‘Horton-’, &#64;row_number)</cite> to fill the field.</p></li>
 </ul>
 </li>
 </ul>
 <img alt="../../_images/shg_hydro054.png" src="../../_images/shg_hydro054.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Click <strong>Update All</strong>, save edits, and stop editing.</p></li>
+<li><p>Click <strong>Update All</strong>, save edits, and stop editing.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro055.png" src="../../_images/shg_hydro055.png" />
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 3: Copy Features to GeoPackage</p>
+<p>Step 3: Copy Features to GeoPackage</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Select all features in the shapefile.</p></li>
-<li><p class="sd-card-text">Press <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> to copy.</p></li>
-<li><p class="sd-card-text">Edit the <strong>infiltration areas</strong> layer in your GeoPackage.</p></li>
-<li><p class="sd-card-text">Paste the features and save.</p></li>
+<li><p>Select all features in the shapefile.</p></li>
+<li><p>Press <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code> to copy.</p></li>
+<li><p>Edit the <strong>infiltration areas</strong> layer in your GeoPackage.</p></li>
+<li><p>Paste the features and save.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro056.png" src="../../_images/shg_hydro056.png" />
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p class="sd-card-text">Attributes are not copied. You will perform a <strong>table join</strong> next.</p>
+<p>Attributes are not copied. You will perform a <strong>table join</strong> next.</p>
 </div>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 4: Perform Table Join</p>
+<p>Step 4: Perform Table Join</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Right-click <strong>infiltration areas</strong> &gt; <strong>Properties</strong> &gt; <strong>Joins</strong>.</p></li>
-<li><p class="sd-card-text">Add a join to the Horton shapefile using the <code class="docutils literal notranslate"><span class="pre">name</span></code> field.</p></li>
-<li><p class="sd-card-text">Select only required fields: <code class="docutils literal notranslate"><span class="pre">initial</span></code>, <code class="docutils literal notranslate"><span class="pre">final</span></code>, <code class="docutils literal notranslate"><span class="pre">decay</span></code>.</p></li>
-<li><p class="sd-card-text">Add a prefix like <code class="docutils literal notranslate"><span class="pre">Horton_</span></code> for clarity.</p></li>
+<li><p>Right-click <strong>infiltration areas</strong> &gt; <strong>Properties</strong> &gt; <strong>Joins</strong>.</p></li>
+<li><p>Add a join to the Horton shapefile using the <code class="docutils literal notranslate"><span class="pre">name</span></code> field.</p></li>
+<li><p>Select only required fields: <code class="docutils literal notranslate"><span class="pre">initial</span></code>, <code class="docutils literal notranslate"><span class="pre">final</span></code>, <code class="docutils literal notranslate"><span class="pre">decay</span></code>.</p></li>
+<li><p>Add a prefix like <code class="docutils literal notranslate"><span class="pre">Horton_</span></code> for clarity.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro057.png" src="../../_images/shg_hydro057.png" />
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 5: Copy Joined Data</p>
+<p>Step 5: Copy Joined Data</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Reopen the attribute table for infiltration areas.</p></li>
+<li><p>Reopen the attribute table for infiltration areas.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro058.png" src="../../_images/shg_hydro058.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Toggle editing and update:</p>
+<li><p>Toggle editing and update:</p>
 <ul>
-<li><p class="sd-card-text">Set <code class="docutils literal notranslate"><span class="pre">Horton</span> <span class="pre">Initial</span></code> = <code class="docutils literal notranslate"><span class="pre">Horton_initial</span></code></p></li>
-<li><p class="sd-card-text">Set <code class="docutils literal notranslate"><span class="pre">Horton</span> <span class="pre">Final</span></code> = <code class="docutils literal notranslate"><span class="pre">Horton_final</span></code></p></li>
-<li><p class="sd-card-text">Set <code class="docutils literal notranslate"><span class="pre">Decay</span></code> = <code class="docutils literal notranslate"><span class="pre">Horton_decay</span></code></p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">Horton</span> <span class="pre">Initial</span></code> = <code class="docutils literal notranslate"><span class="pre">Horton_initial</span></code></p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">Horton</span> <span class="pre">Final</span></code> = <code class="docutils literal notranslate"><span class="pre">Horton_final</span></code></p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">Decay</span></code> = <code class="docutils literal notranslate"><span class="pre">Horton_decay</span></code></p></li>
 </ul>
 </li>
-<li><p class="sd-card-text">Click <strong>Update All</strong>, save edits, and turn off editing.</p></li>
+<li><p>Click <strong>Update All</strong>, save edits, and turn off editing.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro059.png" src="../../_images/shg_hydro059.png" />
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p class="sd-card-text">Joined fields are read-only. You must copy them to editable fields.</p>
+<p>Joined fields are read-only. You must copy them to editable fields.</p>
 </div>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 6: Delete the Join</p>
+<p>Step 6: Delete the Join</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Go back to <strong>Layer Properties &gt; Joins</strong>.</p></li>
-<li><p class="sd-card-text">Remove the join to improve performance.</p></li>
+<li><p>Go back to <strong>Layer Properties &gt; Joins</strong>.</p></li>
+<li><p>Remove the join to improve performance.</p></li>
 </ul>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 7: Global Horton Parameters</p>
+<p>Step 7: Global Horton Parameters</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Open <strong>Infiltration Editor &gt; Global Infiltration</strong>.</p></li>
-<li><p class="sd-card-text">Check <strong>Horton</strong> and enter generic global values (used only for missing cells).</p></li>
+<li><p>Open <strong>Infiltration Editor &gt; Global Infiltration</strong>.</p></li>
+<li><p>Check <strong>Horton</strong> and enter generic global values (used only for missing cells).</p></li>
 </ul>
 <img alt="../../_images/shg_hydro060.png" src="../../_images/shg_hydro060.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Click <strong>OK</strong>.</p></li>
+<li><p>Click <strong>OK</strong>.</p></li>
 </ul>
 <div class="h3 docutils container">
-<p class="sd-card-text">Step 8: Schematize and Export</p>
+<p>Step 8: Schematize and Export</p>
 </div>
 <ul class="simple">
-<li><p class="sd-card-text">Click <strong>Schematize</strong> to sample Horton values to the grid.</p></li>
+<li><p>Click <strong>Schematize</strong> to sample Horton values to the grid.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro061.png" src="../../_images/shg_hydro061.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Enable <strong>Infiltration Switch</strong> in <strong>Control Parameters</strong>.</p></li>
+<li><p>Enable <strong>Infiltration Switch</strong> in <strong>Control Parameters</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro034.png" src="../../_images/shg_hydro034.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Save your project.</p></li>
-<li><p class="sd-card-text">Go to <strong>Export DAT Files</strong>.</p></li>
+<li><p>Save your project.</p></li>
+<li><p>Go to <strong>Export DAT Files</strong>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro035.png" src="../../_images/shg_hydro035.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Select only <code class="docutils literal notranslate"><span class="pre">INFILTRATION</span></code> and <code class="docutils literal notranslate"><span class="pre">CONT.DAT</span></code>.</p></li>
+<li><p>Select only <code class="docutils literal notranslate"><span class="pre">INFILTRATION</span></code> and <code class="docutils literal notranslate"><span class="pre">CONT.DAT</span></code>.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro036.png" src="../../_images/shg_hydro036.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Click <strong>OK</strong> to export.</p></li>
+<li><p>Click <strong>OK</strong> to export.</p></li>
 </ul>
 <img alt="../../_images/shg_hydro036b.png" src="../../_images/shg_hydro036b.png" />
 </div>

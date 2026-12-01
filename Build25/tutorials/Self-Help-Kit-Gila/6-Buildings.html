@@ -10,10 +10,10 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=03f7f294" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=dd45fad0" />
 
   
     <link rel="shortcut icon" href="../../_static/favicon.ico"/>
@@ -27,7 +27,7 @@
       <script>let toggleOpenOnPrint = 'true';</script>
       <script src="../../_static/togglebutton.js?v=b8b12719"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
       <script src="../../_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
       <script src="../../_static/dark_mode_js/theme_switcher.js?v=80b0673b"></script>
@@ -94,7 +94,6 @@
 <li class="toctree-l3"><a class="reference internal" href="10-Troubleshooting.html#faq-webinar">FAQ - Webinar</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="../afma-prereq/index.html">AFMA 2026 Pre-Requisite Workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../GeoPackage/index.html">GeoPackage Tools &amp; Tips</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../hydrowkshp/index.html">Hydrologic Mapping and Data Access Workshop</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../Tailings/index.html">Tailings Dam Modeling Tutorial</a></li>
@@ -218,53 +217,53 @@ surrounding grid elements.  The grid elevation will determine the flow direction
 title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media;
 gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="sd-card-text">This tutorial covers how to obtain building data using OpenStreetMap (OSM) and prepare it for FLO-2D modeling. This process is useful when client-provided data is unavailable.</p>
 <h3> Step 1: Install the OSM Downloader Plugin </h3><ul class="simple">
-<li><p class="sd-card-text">Go to <strong>Plugins &gt; Manage and Install Plugins</strong>.</p></li>
-<li><p class="sd-card-text">Search for <strong>OSM Downloader</strong>.</p></li>
-<li><p class="sd-card-text">Click <strong>Install</strong>.</p></li>
+<li><p>Go to <strong>Plugins &gt; Manage and Install Plugins</strong>.</p></li>
+<li><p>Search for <strong>OSM Downloader</strong>.</p></li>
+<li><p>Click <strong>Install</strong>.</p></li>
 </ul>
 <img alt="../../_images/Bshg03_006.png" src="../../_images/Bshg03_006.png" />
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p class="sd-card-text">The OSM Downloader button is nearly transparent. Toggle it on/off to locate it in your toolbar.</p>
+<p>The OSM Downloader button is nearly transparent. Toggle it on/off to locate it in your toolbar.</p>
 </div>
 <h3> Step 2: Download Data </h3><ul class="simple">
-<li><p class="sd-card-text">Activate the <strong>OSM Downloader tool</strong>.</p></li>
+<li><p>Activate the <strong>OSM Downloader tool</strong>.</p></li>
 </ul>
 <img alt="../../_images/Bshg03_007.png" src="../../_images/Bshg03_007.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Draw a rectangle around your project area.</p></li>
+<li><p>Draw a rectangle around your project area.</p></li>
 </ul>
 <img alt="../../_images/Bshg03_008.png" src="../../_images/Bshg03_008.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Save the file with a clear name like <code class="docutils literal notranslate"><span class="pre">osm_file.geojson</span></code>.</p></li>
-<li><p class="sd-card-text">The data is downloaded in EPSG:4326 and will be reprojected later.</p></li>
+<li><p>Save the file with a clear name like <code class="docutils literal notranslate"><span class="pre">osm_file.geojson</span></code>.</p></li>
+<li><p>The data is downloaded in EPSG:4326 and will be reprojected later.</p></li>
 </ul>
 <img alt="../../_images/Bshg03_009.png" src="../../_images/Bshg03_009.png" />
 <h3> Step 3: Export Polygons </h3><ul class="simple">
-<li><p class="sd-card-text">Turn off unnecessary OSM sublayers (e.g., roads).</p></li>
-<li><p class="sd-card-text">Right-click the <strong>polygons</strong> layer &gt; <strong>Export &gt; Save Features As…</strong></p></li>
+<li><p>Turn off unnecessary OSM sublayers (e.g., roads).</p></li>
+<li><p>Right-click the <strong>polygons</strong> layer &gt; <strong>Export &gt; Save Features As…</strong></p></li>
 </ul>
 <img alt="../../_images/Bshg03_0010.png" src="../../_images/Bshg03_0010.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Save as <code class="docutils literal notranslate"><span class="pre">osm_buildings</span></code>.</p></li>
-<li><p class="sd-card-text">Change the CRS to your project CRS (e.g., EPSG:2223).</p></li>
-<li><p class="sd-card-text">Remove irrelevant fields before exporting.</p></li>
+<li><p>Save as <code class="docutils literal notranslate"><span class="pre">osm_buildings</span></code>.</p></li>
+<li><p>Change the CRS to your project CRS (e.g., EPSG:2223).</p></li>
+<li><p>Remove irrelevant fields before exporting.</p></li>
 </ul>
 <img alt="../../_images/Bshg03_0011.png" src="../../_images/Bshg03_0011.png" />
 <h3> Step 4: Filter for Buildings </h3><ul class="simple">
-<li><p class="sd-card-text">Open the attribute table.</p></li>
-<li><p class="sd-card-text">Sort by the <code class="docutils literal notranslate"><span class="pre">building</span></code> field.</p></li>
-<li><p class="sd-card-text">Select rows where <code class="docutils literal notranslate"><span class="pre">building</span></code> is null or empty and delete them.</p></li>
-<li><p class="sd-card-text">Save your edits.</p></li>
+<li><p>Open the attribute table.</p></li>
+<li><p>Sort by the <code class="docutils literal notranslate"><span class="pre">building</span></code> field.</p></li>
+<li><p>Select rows where <code class="docutils literal notranslate"><span class="pre">building</span></code> is null or empty and delete them.</p></li>
+<li><p>Save your edits.</p></li>
 </ul>
 <img alt="../../_images/Bshg03_0012.png" src="../../_images/Bshg03_0012.png" />
 <img alt="../../_images/Bshg03_0013.png" src="../../_images/Bshg03_0013.png" />
 <h3> Step 5: Crop to Project Boundary </h3><ul>
-<li><p class="sd-card-text">Use <strong>Select by Location</strong>:</p>
+<li><p>Use <strong>Select by Location</strong>:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p class="sd-card-text">Select features from <code class="docutils literal notranslate"><span class="pre">osm_buildings</span></code>.</p></li>
-<li><p class="sd-card-text">Where the feature is <strong>within</strong> the computational domain layer.</p></li>
+<li><p>Select features from <code class="docutils literal notranslate"><span class="pre">osm_buildings</span></code>.</p></li>
+<li><p>Where the feature is <strong>within</strong> the computational domain layer.</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -272,13 +271,13 @@ gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cro
 <img alt="../../_images/Bshg03_0014.png" src="../../_images/Bshg03_0014.png" />
 <img alt="../../_images/Bshg03_0015.png" src="../../_images/Bshg03_0015.png" />
 <ul class="simple">
-<li><p class="sd-card-text">Use <strong>Invert Feature Selection</strong> tool and the <strong>Delete</strong> button to
+<li><p>Use <strong>Invert Feature Selection</strong> tool and the <strong>Delete</strong> button to
 delete unselected features (those outside the project area).</p></li>
 </ul>
 <img alt="../../_images/Bshg03_0016.png" src="../../_images/Bshg03_0016.png" />
 <h3> Step 6: Clean Building Types </h3><ul class="simple">
-<li><p class="sd-card-text">Review building types.</p></li>
-<li><p class="sd-card-text">Delete features such as <code class="docutils literal notranslate"><span class="pre">carports</span></code>, <code class="docutils literal notranslate"><span class="pre">gas</span> <span class="pre">islands</span></code>, etc., which don’t obstruct flow.</p></li>
+<li><p>Review building types.</p></li>
+<li><p>Delete features such as <code class="docutils literal notranslate"><span class="pre">carports</span></code>, <code class="docutils literal notranslate"><span class="pre">gas</span> <span class="pre">islands</span></code>, etc., which don’t obstruct flow.</p></li>
 </ul>
 <img alt="../../_images/Bshg03_0018.png" src="../../_images/Bshg03_0018.png" />
 <img alt="../../_images/Bshg03_0019.png" src="../../_images/Bshg03_0019.png" />
@@ -286,60 +285,60 @@ delete unselected features (those outside the project area).</p></li>
 <summary class="sd-summary-title sd-card-header">
 <span class="sd-summary-text">Step 7: Fill in Missing Buildings (Optional)</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
 <ul class="simple">
-<li><p class="sd-card-text">Turn on a satellite basemap (e.g., Google Satellite).</p></li>
-<li><p class="sd-card-text">Use the <strong>Add Polygon tool</strong> or <strong>Shape Digitizing Toolbar</strong> to:</p></li>
-<li><p class="sd-card-text">Digitize missing buildings.</p></li>
-<li><p class="sd-card-text">Use <code class="docutils literal notranslate"><span class="pre">Rectangle</span> <span class="pre">from</span> <span class="pre">Extent</span></code> for fast creation.</p></li>
-<li><p class="sd-card-text">Use <code class="docutils literal notranslate"><span class="pre">Digitize</span> <span class="pre">with</span> <span class="pre">Segment</span></code> for complex shapes.</p></li>
+<li><p>Turn on a satellite basemap (e.g., Google Satellite).</p></li>
+<li><p>Use the <strong>Add Polygon tool</strong> or <strong>Shape Digitizing Toolbar</strong> to:</p></li>
+<li><p>Digitize missing buildings.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">Rectangle</span> <span class="pre">from</span> <span class="pre">Extent</span></code> for fast creation.</p></li>
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">Digitize</span> <span class="pre">with</span> <span class="pre">Segment</span></code> for complex shapes.</p></li>
 </ul>
 <img alt="../../_images/Bshg03_0023.png" src="../../_images/Bshg03_0023.png" />
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p class="sd-card-text">Or you can try the <strong>Add Polygon</strong> tool to draw buildings manually.</p>
+<p>Or you can try the <strong>Add Polygon</strong> tool to draw buildings manually.</p>
 </div>
 <img alt="../../_images/Bshg03_0024.png" src="../../_images/Bshg03_0024.png" />
 </div>
 </details><h3> Step 8: Add Required Fields </h3><ul>
-<li><p class="sd-card-text">Add the following integer fields:</p>
+<li><p>Add the following integer fields:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">collapse</span></code></p></li>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">ARF</span></code> (Area Reduction Factor)</p></li>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">WRF</span></code> (Width Reduction Factor)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">collapse</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ARF</span></code> (Area Reduction Factor)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WRF</span></code> (Width Reduction Factor)</p></li>
 </ul>
 </div></blockquote>
 </li>
 </ul>
 <img alt="../../_images/Bshg03_0020.png" src="../../_images/Bshg03_0020.png" />
 <ul>
-<li><p class="sd-card-text">Use the <strong>Field Calculator</strong> to:</p>
+<li><p>Use the <strong>Field Calculator</strong> to:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p class="sd-card-text">Set <code class="docutils literal notranslate"><span class="pre">collapse</span> <span class="pre">=</span> <span class="pre">0</span></code></p></li>
-<li><p class="sd-card-text">Set <code class="docutils literal notranslate"><span class="pre">ARF</span> <span class="pre">=</span> <span class="pre">1</span></code></p></li>
-<li><p class="sd-card-text">Set <code class="docutils literal notranslate"><span class="pre">WRF</span> <span class="pre">=</span> <span class="pre">0</span></code></p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">collapse</span> <span class="pre">=</span> <span class="pre">0</span></code></p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">ARF</span> <span class="pre">=</span> <span class="pre">1</span></code></p></li>
+<li><p>Set <code class="docutils literal notranslate"><span class="pre">WRF</span> <span class="pre">=</span> <span class="pre">0</span></code></p></li>
 </ul>
 </div></blockquote>
 </li>
 </ul>
 <img alt="../../_images/Bshg03_0021.png" src="../../_images/Bshg03_0021.png" />
 <h3> Step 9: Evaluate reduction factors </h3><ul class="simple">
-<li><p class="sd-card-text">Open the <strong>Grid Tools</strong> and use the <strong>Calculate reduction factors (ARF and WRF)</strong> tool to calculate ARF and WRF.</p></li>
-<li><p class="sd-card-text">Set the parameters as shown below.</p></li>
+<li><p>Open the <strong>Grid Tools</strong> and use the <strong>Calculate reduction factors (ARF and WRF)</strong> tool to calculate ARF and WRF.</p></li>
+<li><p>Set the parameters as shown below.</p></li>
 </ul>
 <img alt="../../_images/Bshg03_0017.png" src="../../_images/Bshg03_0017.png" />
 <h3> Step 10: Export the Final Building Layer </h3><ul class="simple">
-<li><p class="sd-card-text">Save the edited buildings as a new layer if desired.</p></li>
-<li><p class="sd-card-text">Export reduction factors.</p></li>
+<li><p>Save the edited buildings as a new layer if desired.</p></li>
+<li><p>Export reduction factors.</p></li>
 </ul>
 <img alt="../../_images/Bshg03_0022.png" src="../../_images/Bshg03_0022.png" />
 <h3> Step 11: Review the `ARF.DAT` File </h3><ul>
-<li><p class="sd-card-text">Open <code class="docutils literal notranslate"><span class="pre">arf.dat</span></code> in Notepad++. Key sections:</p>
+<li><p>Open <code class="docutils literal notranslate"><span class="pre">arf.dat</span></code> in Notepad++. Key sections:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">S</span></code> line: global reduction factor (e.g., set to 0.5 to reduce all T lines to 50%).</p></li>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">T</span></code> lines: fully blocked cells.</p></li>
-<li><p class="sd-card-text"><code class="docutils literal notranslate"><span class="pre">P</span></code> lines: partial blocks with ARF values &lt; 1.0.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">S</span></code> line: global reduction factor (e.g., set to 0.5 to reduce all T lines to 50%).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">T</span></code> lines: fully blocked cells.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">P</span></code> lines: partial blocks with ARF values &lt; 1.0.</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -347,7 +346,7 @@ delete unselected features (those outside the project area).</p></li>
 <img alt="../../_images/Bshg03_0027.png" src="../../_images/Bshg03_0027.png" />
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
-<p class="sd-card-text">The model will automatically convert cells with high ARF values (e.g., &gt; 0.95) to fully blocked.</p>
+<p>The model will automatically convert cells with high ARF values (e.g., &gt; 0.95) to fully blocked.</p>
 </div>
 </div>
 </details></section>

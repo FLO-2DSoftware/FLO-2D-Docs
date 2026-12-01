@@ -10,10 +10,10 @@
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=9c3e77be" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
       <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/general.css?v=c0a7eb24" />
       <link rel="stylesheet" type="text/css" href="../../_static/dark_mode_css/dark.css?v=70edf1c7" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=03f7f294" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=dd45fad0" />
 
   
     <link rel="shortcut icon" href="../../_static/favicon.ico"/>
@@ -27,7 +27,7 @@
       <script>let toggleOpenOnPrint = 'true';</script>
       <script src="../../_static/togglebutton.js?v=b8b12719"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
-      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
       <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
       <script>window.MathJax = {"tex": {"tags": "none", "useLabelIds": true}, "options": {"displayAlign": "right"}}</script>
       <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -475,7 +475,7 @@ but can still be used).</p>
 <section id="system-control-data">
 <h4><span class="section-number">4.4.1.1. </span>System Control Data<a class="headerlink" href="#system-control-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black; padding:5px; display:inline-block;">
-    <div><i><pre>                                 CONT.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">CONT.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
  24.0 0.10 2 0 0                    Line 1: <b> SIMUL TOUT LGPLOT METRIC IBACKUP</b>
@@ -496,7 +496,7 @@ Notes:
  Line 9: If LPLOT = 0 omit Line 9
 </pre>
 </div><br><br><div style="border:2px solid black; padding:5px; display:inline-block;">
-    <div><i><pre>    CONT.DAT File Example</pre></i></div>
+    <div class="dat-file-title">CONT.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 24.0 0.10 2 0 0
@@ -512,12 +512,6 @@ Notes:
 </div><br><br><p><strong>Variable Descriptions for the CONT.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -528,16 +522,48 @@ Notes:
 <td><p><strong>r</strong></p></td>
 <td><p><strong>0</strong></p>
 <p><strong>-1 to 1</strong></p>
-<p><strong>-99 &gt; 1.0</strong></p>
+<p><strong>-99, &gt; 1.0</strong></p>
 </td>
-<td><p>Increments the floodplain Manning’s n roughness coefficient at runtime.</p>
-<p>If AMANN is 0, n = n.</p>
-<p>If the ABS(AMANN) &lt; 1, n = n + AMANN (positive or negative).</p>
-<p>If the AMANN &gt; 1, n = n * AMANN (positive).</p>
-<p>If the AMANN &lt; -1, n = n * (1 + AMANN) where AMANN is negative.</p>
-<p>After AMANN is applied, the shallow n is applied.</p>
-<p>If AMANN is -99 no depth integrate n-value adjustment and no adjustment for</p>
-<p>exceeding Courant number.</p>
+<td><p>Adjusts the floodplain Manning’s n roughness coefficient
+during the simulation.</p>
+<p>The AMANN value determines how Manning’s n is adjusted:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 40.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>AMANN Value</p></th>
+<th class="head"><p>Adjustment</p></th>
+<th class="head"><p>Calculation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0</p></td>
+<td><p>No change</p></td>
+<td><p>n = n</p></td>
+</tr>
+<tr class="row-odd"><td><p>Between -1 and 1</p></td>
+<td><p>Add or subtract from n</p></td>
+<td><p>n = n + AMANN</p></td>
+</tr>
+<tr class="row-even"><td><p>Greater than 1</p></td>
+<td><p>Multiply n by AMANN</p></td>
+<td><p>n = n * AMANN</p></td>
+</tr>
+<tr class="row-odd"><td><p>Less than -1</p></td>
+<td><p>Multiply n by (1 + AMANN)</p></td>
+<td><p>n = n * (1 + AMANN)</p></td>
+</tr>
+<tr class="row-even"><td><p>-99</p></td>
+<td><p>Disable depth-integrated n and Courant number adjustments</p></td>
+<td><p>Special option</p></td>
+</tr>
+</tbody>
+</table>
+<p>The shallow n adjustment is applied after AMANN.</p>
+<p>(see comment 3)</p>
 </td>
 </tr>
 <tr class="row-odd"><td><p>DEPRESSDEPTH</p></td>
@@ -549,8 +575,8 @@ Notes:
 <ul>
 <li><p>DEPRESSDEPTH identifies depressed grid elements that are lower than all contiguous nodes.</p>
 <p>A value of DEPRESSDEPTH = 3.0 ft is suggested.</p>
-<p>Depressed elements may be real, but in most cases isolated depressed elements are a result</p>
-<p>of poor topographic data.</p>
+<p>Depressed elements may be real, but in most cases isolated depressed elements are a result
+of poor topographic data.</p>
 </li>
 <li><p>Identifies low levee crest elevations.</p>
 <p>A typical value of DEPRESSDEPTH 3.0 (default value = zero).</p>
@@ -564,8 +590,8 @@ Notes:
 <td><p><strong>0.01 - 100</strong></p>
 <p><strong>0.003 - 30</strong></p>
 </td>
-<td><p>Flow depth (ft or m) for a depth-duration analysis. When a flow depth greater than DEPTHDUR is computed,</p>
-<p>the time duration of inundation for that grid element is tracked and reported in the DEPTHDUR.OUT file</p>
+<td><p>Flow depth (ft or m) for a depth-duration analysis. When a flow depth greater than DEPTHDUR is computed,
+the time duration of inundation for that grid element is tracked and reported in the DEPTHDUR.OUT file.</p>
 <p>(see comment 8).</p>
 </td>
 </tr>
@@ -574,24 +600,23 @@ Notes:
 <td><p><strong>0 - 10</strong></p>
 <p><strong>0 - 3</strong></p>
 </td>
-<td><p>The floodway encroachment increase in flow depth (ft or m). The IFLOODWAY switch must be set to 1 and</p>
-<p>a previous FLO-2D simulation must be completed for the project to generate the maximum water surface</p>
-<p>elevations.</p>
-</td>
+<td><p>The floodway encroachment increase in flow depth (ft or m). The IFLOODWAY switch must be set to 1 and
+a previous FLO-2D simulation must be completed for the project to generate the maximum water surface
+elevations.</p></td>
 </tr>
 <tr class="row-even"><td><p>ENDTIMTEP</p></td>
 <td><p>r</p></td>
 <td></td>
-<td><p>The end time for the delayed time series output data (hours). Should be greater than STARTTIMTEP and</p>
-<p>up to SIMUL.</p>
+<td><p>The end time for the delayed time series output data (hours). Should be greater than STARTTIMTEP and
+up to SIMUL.</p>
 <p>To shorten the timeseries output, set the value to a lower time limit than SIMUL.</p>
 </td>
 </tr>
 <tr class="row-odd"><td><p>FROUDL</p></td>
 <td><p>r</p></td>
 <td><p><strong>0 - 5</strong></p></td>
-<td><p>Limiting Froude number for overland flow. When FROUDL is exceeded, the floodplain n-value is</p>
-<p>increased by 0.001 for that grid element for the next timestep (see comment 3).</p>
+<td><p>Limiting Froude number for overland flow. When FROUDL is exceeded, the floodplain n-value is
+increased by 0.001 for that grid element for the next timestep (see comment 3).</p>
 <p>The increased n-values are reported in the ROUGH.OUT and FPLAIN.RGH files.</p>
 <p>(see comments 3 and 4).</p>
 </td>
@@ -611,11 +636,11 @@ Notes:
 <p><strong>1 = on</strong></p>
 <p><strong>2</strong></p>
 </td>
-<td><p>IBACKUP = 1 creates a backup file of all the data files with a *.BAC extension for data</p>
-<p>error troubleshooting.</p>
+<td><p>IBACKUP = 1 creates a backup file of all the data files with a *.BAC extension for data
+error troubleshooting.</p>
 <p>It also enables the model to be resumed following termination from the last output interval.</p>
-<p>IBACKUP = 2 enables elevation changes for outflow nodes made at runtime to be permanently</p>
-<p>written to the FPLAIN.RGH file.</p>
+<p>IBACKUP = 2 enables elevation changes for outflow nodes made at runtime to be permanently
+written to the FPLAIN.RGH file.</p>
 <p>(see comment 10).</p>
 </td>
 </tr>
@@ -650,11 +675,11 @@ Notes:
 </td>
 <td><p>If IFLOODWAY = 1, a floodway analysis will be performed in the subsequent FLO-2D simulation.</p>
 <p>An initial FLO-2D flood simulation must be completed prior to a floodway simulation (see comment 5).</p>
-<p>If IFLOODWAY = 2, the floodway base flow condition is defined by the DEPFP.OUT from a previous run</p>
-<p>that lists the maximum flow depth associated with an inflow hydrograph that represents only the</p>
-<p>base flow.</p>
-<p>Run the baseflow run first and then set the IFLOODWAY = 2 and run the flood simulation in the same</p>
-<p>folder so that a flood arrival time and a peak flood time are reported separately.</p>
+<p>If IFLOODWAY = 2, the floodway base flow condition is defined by the DEPFP.OUT from a previous run
+that lists the maximum flow depth associated with an inflow hydrograph that represents only the
+base flow.</p>
+<p>Run the baseflow run first and then set the IFLOODWAY = 2 and run the flood simulation in the same
+folder so that a flood arrival time and a peak flood time are reported separately.</p>
 <p>Results in TIME_TO_ABOVE_BASFLOW.OUT</p>
 </td>
 </tr>
@@ -672,8 +697,8 @@ Notes:
 <td><p><strong>0 = off</strong></p>
 <p><strong>1 = on</strong></p>
 </td>
-<td><p>Set IMULTC = 1 to simulate multiple channel (rill and gully flow) rather than overland sheet flow</p>
-<p>between multiple channel elements.</p>
+<td><p>Set IMULTC = 1 to simulate multiple channel (rill and gully flow) rather than overland sheet flow
+between multiple channel elements.</p>
 <p>The MULT.DAT and/or SIMPLE_MULT.DAT files must be created.</p>
 </td>
 </tr>
@@ -682,18 +707,17 @@ Notes:
 <td><p><strong>0 = off</strong></p>
 <p><strong>1 = on</strong></p>
 </td>
-<td><p>Set IMODFLOW = 1 to simulate surface-groundwater exchange. This switch initiated the linked MODFLOW</p>
-<p>groundwater model a during the FLO-2D simulation.</p>
-</td>
+<td><p>Set IMODFLOW = 1 to simulate surface-groundwater exchange. This switch initiated the linked MODFLOW
+groundwater model a during the FLO-2D simulation.</p></td>
 </tr>
 <tr class="row-odd"><td><p>INFIL</p></td>
 <td><p>s</p></td>
 <td><p><strong>0 = off</strong></p>
 <p><strong>1 = on</strong></p>
 </td>
-<td><p>INFIL = 1 initiates an infiltration subroutine using the Green-Ampt infiltration model for either</p>
-<p>channel or overland infiltration.
-The INFIL.DAT file must be created.</p>
+<td><p>INFIL = 1 initiates an infiltration subroutine using the Green-Ampt infiltration model for either
+channel or overland infiltration.</p>
+<p>The INFIL.DAT file must be created.</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>IRAIN</p></td>
@@ -762,8 +786,8 @@ The LEVEE.DAT file must be created.</p></td>
 <td><p>LGPLOT = 0 will display screen text scrolling the simulation time, minimum timestep and volume conservation.</p>
 <p>LGPLOT = 1 will display nothing.
 Use this switch position with batch runs.</p>
-<p>LGPLOT = 2 displays the graphical floodwave progression over the grid system (flow depth)</p>
-<p>and inflow hydrograph.</p>
+<p>LGPLOT = 2 displays the graphical floodwave progression over the grid system (flow depth)
+and inflow hydrograph.</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>METRIC</p></td>
@@ -787,12 +811,31 @@ The STREET.DAT file must be created.</p>
 <td><p>s</p></td>
 <td><p><strong>0 = off</strong></p>
 <p><strong>1 = on</strong></p>
+<p><strong>2 = on</strong></p>
 </td>
-<td><p>Set MUD = 0 for clear water and MUD = 1 for hyperconcentrated sediment flow.</p>
-<p>If MUD = 1 the sediment load (volume or concentration by volume) for either the</p>
-<p>floodplain hydrograph HP(I,J,3) or the channel hydrograph H(I,J,3)</p>
-<p>must be assigned to each inflow hydrograph pair (comments 1 and 3).</p>
-<p>The SED.DAT file must be created.</p>
+<td><p>Specifies the type of sediment flow simulation.</p>
+<ul class="simple">
+<li><p>MUD = 0: Clear water flow.</p></li>
+<li><p>MUD = 1: Hyperconcentrated sediment flow.</p></li>
+<li><p>MUD = 2: Combined mudflow and sediment transport (two-phase).</p></li>
+</ul>
+<p>If MUD = 1 or MUD = 2, the sediment load (volume or
+concentration by volume) for either the floodplain
+hydrograph HP(I,J,3) or the channel hydrograph H(I,J,3)
+must be assigned to each inflow hydrograph pair (comment 1).</p>
+<p>The following data file requirements apply:</p>
+<ul class="simple">
+<li><p>MUD = 1: The SED.DAT file must be created.</p></li>
+<li><p>MUD = 2: The SED.DAT file must be created and must
+include both mudflow and sediment transport data lines.</p></li>
+</ul>
+<p>If MUD = 2, one of the following files may also be required:</p>
+<ul class="simple">
+<li><p>TAILINGS_STACK_DEPTH.DAT: Stacked tailings depth data.</p></li>
+<li><p>TAILINGS.DAT: Tailings depth data.</p></li>
+<li><p>TAILINGS_CV.DAT: Tailings depth and sediment concentration
+by volume (CV) data.</p></li>
+</ul>
 </td>
 </tr>
 <tr class="row-odd"><td><p>NOPRTC</p></td>
@@ -845,9 +888,9 @@ Set this value to any time 0 to ENDTIMTEP.</p>
 <tr class="row-odd"><td><p>TIMTEP</p></td>
 <td><p>r</p></td>
 <td><p><strong>0 - 100</strong></p></td>
-<td><p>Output interval (hrs) that the flow depth, resolved velocity, x-velocity, y-velocity and</p>
-<p>water surface elevation datasets are reported to the TIMDEP.OUT file for a post-simulation</p>
-<p>flood animation.</p>
+<td><p>Output interval (hrs) that the flow depth, resolved velocity, x-velocity, y-velocity and
+water surface elevation datasets are reported to the TIMDEP.OUT file for a post-simulation
+flood animation.</p>
 <p>TIMTEP should be a multiple of TOUT.The switch ITIMTEP is required.</p>
 </td>
 </tr>
@@ -858,25 +901,29 @@ Set this value to any time 0 to ENDTIMTEP.</p>
 </tr>
 <tr class="row-odd"><td><p>XARF</p></td>
 <td><p>r</p></td>
-<td><p><strong>0.0
-- 1.0</strong></p></td>
-<td><p>Global area reduction factor applied to all grid elements. This factor reduces the</p>
-<p>grid element surface area available for flood volume storage.</p>
-<p>XARF can be used to account irregular surface topography, dense vegetation or other features.</p>
-<p>Range: 0 &lt; XARF &lt; 1.0.
-A typical value for XARF of 0.10 indicates that 10% of each grid element surface is not</p>
-<p>available for flood storage.</p>
-<p>The XARF value is overridden by the ARF variable specified for the individual grid elements</p>
-<p>in the ARF.DAT file.</p>
-<p>Assign XARF = 0. to flood the entire surface area of the grid elements.</p>
+<td><p><strong>0.0 - 1.0</strong></p></td>
+<td><p>Global area reduction factor applied to all grid elements.
+Reduces the grid element surface area available for flood
+volume storage to account for irregular surface topography,
+dense vegetation, or other obstructions.</p>
+<ul class="simple">
+<li><p>XARF = 0.0: The entire grid element surface area is
+available for flood storage.</p></li>
+<li><p>0.0 &lt; XARF &lt; 1.0: A fraction of the grid element
+surface area is unavailable for flood storage.</p></li>
+</ul>
+<p>For example, XARF = 0.10 reduces the available flood
+storage area of each grid element by 10%.</p>
+<p>The global XARF value is overridden by the individual
+grid element ARF values assigned in the ARF.DAT file.</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>XCONC</p></td>
 <td><p>r</p></td>
 <td><p><strong>0 - 0.60</strong></p></td>
 <td><p>Volumetric concentration to bulk the inflow discharge hydrograph (channel or floodplain).</p>
-<p>For example, set XCONC = 0.20 for a concentration of 20% by volume. This will account</p>
-<p>for sediment bulking without initiating the hyperconcentrated sediment transport routine.</p>
+<p>For example, set XCONC = 0.20 for a concentration of 20% by volume. This will account
+for sediment bulking without initiating the hyperconcentrated sediment transport routine.</p>
 <p>If simulating clear water flooding, set XCONC = 0.</p>
 <p>If MUD = 2, XCONC is the global mudflow or tailings sediment concentration by volume.</p>
 </td>
@@ -1009,7 +1056,7 @@ If IMULTC = 2, then multiple channels can be used alongside separate gutter cell
 <section id="numerical-stability-control-data">
 <h4><span class="section-number">4.4.2.1. </span>Numerical Stability Control Data<a class="headerlink" href="#numerical-stability-control-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black; padding:5px; display:inline-block;">
-    <div><i><pre>                           TOLER.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">TOLER.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0.1  0.00                   Line 1: <b>TOLGLOBAL   DEPTOL</b>
@@ -1017,7 +1064,7 @@ C  0.6   0.6   0.6          <b>Line 2: COURCHAR = ‘C’  COURANTFP   COURANTC 
 T   0.1                     <b>Line 3: COURCHAR = “T”   TIME_ACCEL</b>
 </pre>
 </div><br><br><div style="border:2px solid black; padding:5px; display:inline-block;">
-    <div><i><pre>TOLER.DAT File Example</pre></i></div>
+    <div class="dat-file-title">TOLER.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0.1 0.00
@@ -1027,12 +1074,6 @@ T 0.1
 </div><br><br><p><strong>Variable Descriptions for the TOLER.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -1043,23 +1084,23 @@ T 0.1
 <td><p><strong>r</strong></p></td>
 <td><p>0.2 - 0.9</p></td>
 <td><p>Courant number for channels.</p>
-<p>Courant-Friedrich-Lewy numerical stability parameter that relates the floodwave movement</p>
-<p>in channels to the discretized model in space and time (see comments 3 thru 5).</p>
+<p>Courant-Friedrich-Lewy numerical stability parameter that relates the floodwave movement
+in channels to the discretized model in space and time (see comments 3 thru 5).</p>
 </td>
 </tr>
 <tr class="row-odd"><td><p>COURANTFP</p></td>
 <td><p><strong>r</strong></p></td>
 <td><p>0.2 - 0.9</p></td>
-<td><p>Courant number for floodplain. Numerical stability parameter that relates the floodwave</p>
-<p>movement for overland flow to the discretized model in space and time</p>
+<td><p>Courant number for floodplain. Numerical stability parameter that relates the floodwave
+movement for overland flow to the discretized model in space and time</p>
 <p>(see comments 3 thru 5).</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>COURANTST</p></td>
 <td><p><strong>r</strong></p></td>
 <td><p>0.2 - 0.9</p></td>
-<td><p>Courant number for streets. Courant number for floodplain. Numerical stability parameter</p>
-<p>that relates the floodwave movement in streets to the discretized model in space and time.</p>
+<td><p>Courant number for streets. Courant number for floodplain. Numerical stability parameter
+that relates the floodwave movement in streets to the discretized model in space and time.</p>
 <p>(see comments 3 thru 5).</p>
 </td>
 </tr>
@@ -1168,7 +1209,7 @@ runtime. This may require only an increase in TIME_ACCEL.</p></li>
 <section id="floodplain-grid-element-data">
 <h4><span class="section-number">4.4.3.1. </span>Floodplain Grid Element Data<a class="headerlink" href="#floodplain-grid-element-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black; padding:5px; display:inline-block;">
-    <div><i><pre>                                   FPLAIN.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">FPLAIN.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1 0 2 10 0 0.060 4005.23 Line 1:    <b>DUM FP(I, J) FP(1, 5) FP(1,6)</b>
@@ -1242,7 +1283,7 @@ boundary elements.
     </div>
     </pre>
 </div><br><br><div style="border: 2px solid black; padding: 5px; display: inline-block;">
-    <div><pre><i>           FPLAIN.DAT File Example </i></pre></div>
+    <div class="dat-file-title">FPLAIN.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1  0    2   10  0   0.060   4005.23
@@ -1258,12 +1299,6 @@ boundary elements.
 </div><br><br><p><strong>Variable Descriptions for the FPLAIN.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -1342,7 +1377,7 @@ See the Comment 9 in the CONT.DAT file.</p>
 <section id="floodplain-grid-element-n-value-data">
 <h4><span class="section-number">4.4.4.1. </span>Floodplain Grid Element n-Value Data<a class="headerlink" href="#floodplain-grid-element-n-value-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>   MANNINGS_N.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">MANNINGS_N.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1 0.04      Line 1: <b>DUM   FP(I, J)</b>
@@ -1359,7 +1394,7 @@ listed in FPLAIN.DAT when it is created or edited.  Use this file for GIS or CAD
 Combined with TOPO.DAT, it can replace the FPLAIN.DAT and CADPTS.DAT files.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>MANNINGS_N.DAT File Example</pre></i></div>
+    <div class="dat-file-title">MANNINGS_N.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1 0.040
@@ -1376,12 +1411,6 @@ Combined with TOPO.DAT, it can replace the FPLAIN.DAT and CADPTS.DAT files.
 </div><br><br><p><strong>Variable Descriptions for the MANNINGS_N.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -1426,7 +1455,7 @@ MANNINGS_N.RGH is used with the limiting Froude number component to report adjus
 <section id="topographical-elevation-data">
 <h4><span class="section-number">4.4.5.1. </span>Topographical Elevation Data<a class="headerlink" href="#topographical-elevation-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                                       TOPO.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">TOPO.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 551397.50 44608.95 6.00                                   <b>Line 1:    XCOORD(I), YCOORD(I) FP(I, J)</b>
@@ -1439,7 +1468,7 @@ It is automatically generated and edited by the FLO-2D Plugin when the FPLAIN.DA
 together with Mannings_N.DAT for GIS and CADD applications.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre> TOPO.DAT File Example</pre></i></div>
+    <div class="dat-file-title">TOPO.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 551397.50 44608.95 6.00
@@ -1454,12 +1483,6 @@ together with Mannings_N.DAT for GIS and CADD applications.
 </div><br><br><p><strong>Variable Descriptions for the TOPO.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -1500,7 +1523,7 @@ FPLAIN.DAT is obsolete and is no longer required to run the model</p></li>
 <section id="inflow-hydrograph-data">
 <h4><span class="section-number">4.4.6.1. </span>Inflow Hydrograph Data<a class="headerlink" href="#inflow-hydrograph-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;dispay:inline-block;">
-    <div><i><pre>                                                   INFLOW.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">INFLOW.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0 4335                  Line 1: <b>IHOURDAILY IDEPLT</b>
@@ -1522,7 +1545,7 @@ Notes:
  Line 4: Tailings elevation is optional is optional the n value is required.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>INFLOW.DAT File Example</pre></i></div>
+    <div class="dat-file-title">INFLOW.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0 4335
@@ -1541,12 +1564,6 @@ R    5232  1734.02 0.250
 </div><br><br><p><strong>Variable Descriptions for the INFLOW.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -1574,7 +1591,8 @@ R    5232  1734.02 0.250
 <td><p><strong>c</strong></p></td>
 <td><p>H</p></td>
 <td><p>Character ‘H’ that identifies Line 3 inflow hydrograph time and discharge pairs.</p>
-<p>Each line of the hydrograph begins with ‘H’. Variable is case sensitive. It must be upper case.</p>
+<p>Each line of the hydrograph begins with ‘H’.</p>
+<p>Variable is case sensitive and it must be upper case.</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>IDEPLT</p></td>
@@ -1589,7 +1607,7 @@ R    5232  1734.02 0.250
 <td><p><strong>c</strong></p></td>
 <td><p>F or C</p></td>
 <td><p>Character ‘F’ or ‘C’ to identify the inflow hydrograph grid element as a floodplain ‘F’ or a channel ‘C (see comment 1).</p>
-<p>Variable is Case Sensitive. It must be upper case.</p>
+<p>Variable is case sensitive and it must be upper case.</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>INOUTFC(I)</p></td>
@@ -1622,7 +1640,7 @@ R    5232  1734.02 0.250
 <td><p><strong>c</strong></p></td>
 <td><p>R</p></td>
 <td><p>Character ‘R’ that identifies Line 4 for reservoir or ponded area water surface assignment.</p>
-<p>Variable is Case Sensitive. It must be upper case.</p>
+<p>Variable is case sensitive and it must be upper case.</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>IRESGRID</p></td>
@@ -1734,7 +1752,7 @@ elements that are inside the tailings dam storage area.</p></li>
 <section id="outflow-hydrograph-data">
 <h4><span class="section-number">4.4.7.1. </span>Outflow Hydrograph Data<a class="headerlink" href="#outflow-hydrograph-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                                               OUTFLOW.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">OUTFLOW.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     K   374                 Line 1: <b>OUTCHAR = ‘K’ KOUT</b>
@@ -1762,7 +1780,7 @@ elements that are inside the tailings dam storage area.</p></li>
                 hydrograph to a downstream grid system.
     </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>OUTFLOW.DAT File Example</pre></i></div>
+    <div class="dat-file-title">OUTFLOW.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 K   374
@@ -1796,12 +1814,6 @@ O1  1007
 </div><br><br><p><strong>Variable Descriptions for the OUTFLOW.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -1878,7 +1890,7 @@ O1  1007
 <p>O1 - O9</p>
 </td>
 <td><p>Character line identifier that initializes each line in the data file (see Comment 7).</p>
-<p>Variable is case sensitive. It must be upper case.</p>
+<p>Variable is case sensitive and it must be upper case.</p>
 </td>
 </tr>
 <tr class="row-even"><td><p>STA_TIME(J)</p></td>
@@ -1952,7 +1964,7 @@ The CADPTS.DAT file for the downstream grid system must be included in the proje
 <section id="rainfall-data">
 <h4><span class="section-number">4.4.8.1. </span>Rainfall Data<a class="headerlink" href="#rainfall-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                           RAIN.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">RAIN.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0   0                           Line 1: <b>IRAINREAL, IRAINBUILDING</b>
@@ -1971,7 +1983,7 @@ Notes:
  Line 5: If IRAINARF = 0, omit this line
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>   RAIN.DAT File Example</pre></i></div>
+    <div class="dat-file-title">RAIN.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
  0    0
@@ -1988,12 +2000,6 @@ Notes:
 </div><br><br><p><strong>Variable Descriptions for the RAIN.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -2130,7 +2136,7 @@ The realtime rainfall (spatially and temporally variable) is also reduced by the
 <section id="realtime-rainfall-data">
 <h4><span class="section-number">4.4.9.1. </span>Realtime Rainfall Data<a class="headerlink" href="#realtime-rainfall-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                           RAINCELL.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">RAINCELL.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 15   96  1/1/2000     12:00:00 AM   1/2/2000     12:00:00 AM
@@ -2138,7 +2144,7 @@ The realtime rainfall (spatially and temporally variable) is also reduced by the
 1   0.0                        Line 2: IRAINDUM (I)   RRGRID(I,K)
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                           RAINCELL.DAT File Example</pre></i></div>
+    <div class="dat-file-title">RAINCELL.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
  1             73           4/17/2013     12:00:00 AM   4/20/2013     2:00:00 AM
@@ -2151,12 +2157,6 @@ The realtime rainfall (spatially and temporally variable) is also reduced by the
 </div><br><br><p><strong>Variable Descriptions for the RAINCELL.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -2231,13 +2231,13 @@ The HDF5 data is primarily stored using two types of objects: datasets and group
 <section id="realtime-rainfall-data-map">
 <h4><span class="section-number">4.4.10.1. </span>Realtime Rainfall Data Map<a class="headerlink" href="#realtime-rainfall-data-map" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>           FLO2DRAINCELL.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">FLO2DRAINCELL.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1   10055330    Line 1: IRAINDUM (I)   NXRDGD(I)
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>FLO2DRAINCELL.DAT File Example</pre></i></div>
+    <div class="dat-file-title">FLO2DRAINCELL.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1 10055330
@@ -2251,12 +2251,6 @@ NNOD   10054387
 </div><br><br><p><strong>Variable Descriptions for the FLO2DRAINCELL.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -2292,7 +2286,7 @@ providing a second option to assign realtime rainfall data into the simulation.<
 <section id="id12">
 <h4><span class="section-number">4.4.11.1. </span>Realtime Rainfall Data<a class="headerlink" href="#id12" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                           RAINCELLRAW.DAT File Variables </pre></i></div>
+    <div class="dat-file-title">RAINCELLRAW.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 15min   96 intervals          Line 1: RAININTIME   IRINTERS
@@ -2300,7 +2294,7 @@ N   10055330                  Line 2: RAINCHAR = ‘N' NXRGD(I)
 R   0   0                     Line 3: RAINCHAR = ‘R’   R_TIME(K)   RRGRID(I,K) K=1
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre> RAINCELLRAW.DAT File Example </pre></i></div>
+    <div class="dat-file-title">RAINCELLRAW.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
  15min  96 intervals
@@ -2319,12 +2313,6 @@ R 2 0.01
 </div><br><br><p><strong>Variable Descriptions for the RAINCELLRAW.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -2382,7 +2370,7 @@ For each NEXRAD grid a rainfall table of time and depth is required.</p></li>
 <section id="infiltration-data">
 <h4><span class="section-number">4.4.12.1. </span>Infiltration Data<a class="headerlink" href="#infiltration-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                                       INFIL.DAT File Variables </pre></i></div>
+    <div class="dat-file-title">INFIL.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 3                                  Line 1:  <b>INFMETHOD</b>
@@ -2390,7 +2378,7 @@ For each NEXRAD grid a rainfall table of time and depth is required.</p></li>
 0.1   4.3   0                      Line 3:  <b>HYDCALL   SOILALL   HYDCADJ</b>
 0.15                               Line 4:  <b>HYDCXX   *See Notes</b>
 R   0.15                           Line 4a: <b>INFILCHAR = ‘R’   HYDCX(IC)   *See Notes</b>
-R   0.15   0.03   10.0              Line 4b: <b>INFILCHAR = ‘R’   HYDCX(IC)   HYDCXFINAL(IC)   SOIL_DEPTHCX(IC)</b>
+R   0.15   0.03   10.0             Line 4b: <b>INFILCHAR = ‘R’   HYDCX(IC)   HYDCXFINAL(IC)   SOIL_DEPTHCX(IC)</b>
                                             <i>IC= number of channel segments or reaches</i>
 99   0                             Line 5:  <b>SCSCNALL   ABSTR1</b>
 F  1730  0.01  4.3  0.3  0.0  0.0  10.0
@@ -2418,14 +2406,14 @@ Notes:
  Line 4a or 4b, use one line per channel segment.
  </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>               INFIL.DAT File Example </pre></i></div>
+    <div class="dat-file-title">INFIL.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 3
 0   0.7   1   0.4   10.0  1
 0.0   4.3
 R   0.30   0.03   5.0
-R   0.12   0.30  10.0
+R   0.12   0.01  10.0
 99   0
 F   1730   1.01   4.3   0.3   0.0   0.0    8.5
 F   1730   1.01   4.3   0.3   0.0   0.0  10.0
@@ -2442,12 +2430,6 @@ C...
 </div><br><br><p><strong>Variable Descriptions for the INFIL.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -2793,7 +2775,7 @@ where:<br>
 <section id="evaporation-data">
 <h4><span class="section-number">4.4.13.1. </span>Evaporation Data<a class="headerlink" href="#evaporation-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                                   EVAPOR.DAT File Variables </pre></i></div>
+    <div class="dat-file-title">EVAPOR.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 5   1   0.00               Line 1: <b>IEVAPMONTH   IDAY   CLOCKTIME</b>
@@ -2811,7 +2793,7 @@ Notes:
  on available data for the Rio Grande project.
  </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>EVAPOR.DAT File Example</pre></i></div>
+    <div class="dat-file-title">EVAPOR.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 5   1   0.00
@@ -2834,12 +2816,6 @@ january  2.00
 </div><br><br><p><strong>Variable Descriptions for the EVAPOR.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p>VARIABLE</p></td>
 <td><p>FMT</p></td>
@@ -2889,7 +2865,7 @@ january  2.00
 <section id="channel-data">
 <h4><span class="section-number">4.4.14.1. </span>Channel Data<a class="headerlink" href="#channel-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                                   CHAN.DAT File Variables </pre></i></div>
+    <div class="dat-file-title">CHAN.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
        Line 1: <b>DEPINITIAL(K) FROUDC(K) ROUGHADJ ISEDN(K)</b>
@@ -2932,7 +2908,7 @@ Notes:
  Line 6: If a baseflow is used to report a time TIME_TO_ABOVE_BASEFLOW.OUT.
  </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                               CHAN.DAT File Example</pre></i></div>
+    <div class="dat-file-title">CHAN.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0.00 0.60 0.40
@@ -2966,12 +2942,6 @@ C ...
 </div><p><strong>Variable Descriptions for the CHAN.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -3154,10 +3124,10 @@ Char = B Baseflow after a segment.</p>
 <p>The cross-section data is interpolated and assigned in the PROFILES program.</p>
 </td>
 </tr>
-<tr class="row-even"><td><p>QBASEFLOW(K)</p></td>
+<tr class="row-even"><td><p>QBASEFLOW</p></td>
 <td><p><strong>r</strong></p></td>
 <td><p><strong>0.0 - ∞</strong></p></td>
-<td><p>Baseflow of a channel to establish a flow condition for floodwave arrival time.</p></td>
+<td><p>Baseflow of any channel segment to establish a flow condition for floodwave arrival time.</p></td>
 </tr>
 <tr class="row-odd"><td><p>ROUGHADJ</p></td>
 <td><p><strong>r</strong></p></td>
@@ -3334,7 +3304,7 @@ This ensures that the inflow is routed entirely downstream within the channel wi
 <section id="channel-bank-data">
 <h4><span class="section-number">4.4.15.1. </span>Channel Bank Data<a class="headerlink" href="#channel-bank-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                           CHANBANK.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">CHANBANK.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 26 99 Line 1: <b>LEFTBANK(K) RIGHTBANK (K)</b> <i>K = 1, number of channel elements</i>
@@ -3345,7 +3315,7 @@ Notes:
  bank elements are assigned then <b>RIGHTBANK(K)</b> is set to zero.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>CHANBANK.DAT File Example</pre></i></div>
+    <div class="dat-file-title">CHANBANK.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 26      99
@@ -3371,12 +3341,6 @@ Notes:
 </div><br><br><p><strong>Variable Descriptions for the CHANBANK.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -3417,7 +3381,7 @@ DAT.</p></li>
 <h4><span class="section-number">4.4.16.1. </span>Cross-section Data<a class="headerlink" href="#cross-section-data" title="Link to this heading"></a></h4>
 <blockquote>
 <div><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                               XSEC.DAT File Variables </pre></i></div>
+    <div class="dat-file-title">XSEC.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 X 1 X-CI-27.1                    Line 1: <b>XSECCHAR = ‘X’ NXSECUM(I) XSECNAME(I) I=1, ..</b>
@@ -3434,7 +3398,7 @@ Notes:
 </pre>
 </div></div></blockquote>
 <br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre> XSEC.DAT File Example </pre></i></div>
+    <div class="dat-file-title">XSEC.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 X   1 X-CI-27.1
@@ -3459,12 +3423,6 @@ X   2 CI-27.1
 </div><br><br><p><strong>Variable Descriptions for the XSEC.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -3526,7 +3484,7 @@ Use the FLO-2D Plugin or PROFILES programs to interpolate a cross-section to eac
 <section id="hydraulic-structure-data-culverts-bridges-weirs-etc">
 <h4><span class="section-number">4.4.17.1. </span>Hydraulic Structure Data - Culverts, Bridges, Weirs, Etc.<a class="headerlink" href="#hydraulic-structure-data-culverts-bridges-weirs-etc" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                                               HYSTRUC.DAT File Variables </pre></i></div>
+    <div class="dat-file-title">HYSTRUC.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
         Line 1:   <b>STRUCHAR = ‘S’ STRUCTNAME IFPORCHAN(I) ICURVTABLE(I) INFLONOD(I) OUTFLONOD(I) INOUTCONT(I) HEADREFEL(I)
@@ -3563,7 +3521,7 @@ F 1 2 0.040 0.1 0.0 1
 D 4 15
     </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                           HYSTRUC.DAT File Notes</pre></i></div>
+    <div class="dat-file-title">HYSTRUC.DAT File Notes</div>
     <hr style="margin:4px 0;border:2px solid black;">
     <pre>
 Notes:
@@ -3580,7 +3538,7 @@ Repeat for each depth and discharge pair.
 Line 1, 4: If CLENGTH(I) = 0, ignore ATABLE(I,J).
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>           HYSTRUC.DAT File Example</pre></i></div>
+    <div class="dat-file-title">HYSTRUC.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 S BridgeA 1 0 1713 1827 0 4425.23 0.0 0.0
@@ -3601,12 +3559,6 @@ F 1 2 0.004 0.1 0.0 1
 </div><br><br><p><strong>Variable Descriptions for the HYSTRUC.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -4127,7 +4079,7 @@ If using only one barrel, this variable is not added.</p></li>
 <section id="submergence-data">
 <h4><span class="section-number">4.4.18.1. </span>Submergence Data<a class="headerlink" href="#submergence-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                   SUBMERGE_FACTOR.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">SUBMERGE_FACTOR.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1181 1.2 Line 1:    <b>CELL SUBM_ADJ(I)</b>
@@ -4137,7 +4089,7 @@ Notes:
 If MSTREET = 0 in the CONT.DAT file, omit this file.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>SUBMERGE_FACTOR.DAT File Example</pre></i></div>
+    <div class="dat-file-title">SUBMERGE_FACTOR.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1811 1.2
@@ -4146,12 +4098,6 @@ If MSTREET = 0 in the CONT.DAT file, omit this file.
 </div><br><br><p><strong>Variable Descriptions for the SUBMERGE_FACTOR.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -4214,7 +4160,7 @@ change: SUBM_ADJ &lt; 1.0.</p></li>
 <h4><span class="section-number">4.4.19.1. </span>Street Data<a class="headerlink" href="#street-data" title="Link to this heading"></a></h4>
 <blockquote>
 <div><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                               STREET.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">STREET.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0.025 1 1.7 0.667 40        Line 1: <b>STRMAN ISTRFLO STRFNO DEPX WIDST</b>
@@ -4237,7 +4183,7 @@ Line 4: Repeat this line for the number of grid elements before repeating Line 3
 </pre>
 </div></div></blockquote>
 <br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>STREET.DAT File Example</pre></i></div>
+    <div class="dat-file-title">STREET.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0.025 1 1.7 0.667 40
@@ -4258,12 +4204,6 @@ W 2 50
 </div><br><br><p><strong>Variable Descriptions for the STREET.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -4424,7 +4364,7 @@ The user cannot adjust it.</p></li>
 <h4><span class="section-number">4.4.20.1. </span>Floodplain Area Width Reduction Data<a class="headerlink" href="#floodplain-area-width-reduction-data" title="Link to this heading"></a></h4>
 <blockquote>
 <div><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                               ARF.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">ARF.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 S 0                                 Line 1: <b>ITTCHAR = ‘S’ ARFBLOCKMOD</b>
@@ -4443,12 +4383,12 @@ Notes:
 <br><br>
 
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>ARF.DAT File Example</pre></i></div>
+    <div class="dat-file-title">ARF.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 S 0.
 T 540
-T 2502]
+T 2502
 T 3818
 T 3861
 T 4435
@@ -4467,12 +4407,6 @@ T 4766
 </div><br><br><p><strong>Variable Descriptions for the ARF.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -4588,7 +4522,7 @@ negative to completely remove the building.</p></li>
 <section id="multiple-channel-rill-and-gully-data">
 <h4><span class="section-number">4.4.21.1. </span>Multiple Channel (rill and Gully) Data<a class="headerlink" href="#multiple-channel-rill-and-gully-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                           MULT.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">MULT.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
                        Line 1: <b>WMC WDRALL DMALL NODCHNSALL XNMULTALL
@@ -4603,7 +4537,7 @@ Notes:
  Line 3: Repeat this line for each grid element revision.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>       MULT.DAT File Example</pre></i></div>
+    <div class="dat-file-title">MULT.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0 0.0 5.0 1 0.04 0.00 0.00 0.0
@@ -4618,12 +4552,6 @@ Notes:
 </div><br><br><p><strong>Variable Descriptions for the MULT.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -4769,7 +4697,7 @@ For more information, see the avulsion discussion white paper in the FLO-2D Hand
 <section id="multiple-channel-data-rill-and-gully-data-simplified">
 <h4><span class="section-number">4.4.22.1. </span>Multiple Channel Data (rill and Gully) Data Simplified<a class="headerlink" href="#multiple-channel-data-rill-and-gully-data-simplified" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                       SIMPLE_MULT.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">SIMPLE_MULT.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0.025               Line 1: <b>XNMULTTRICHN</b>
@@ -4782,7 +4710,7 @@ Notes:
 </div><br><br>
 
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>SIMPLE_MULT.DAT File Example</pre></i></div>
+    <div class="dat-file-title">SIMPLE_MULT.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0.060
@@ -4794,12 +4722,6 @@ Notes:
 </div><br><br><p><strong>Variable Descriptions for the SIMPLE_MULT.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -4848,7 +4770,7 @@ They both use the same variable data, but SIMPLE_MULT depth and width are hardwi
 <section id="mudflow-and-sediment-transport-data">
 <h4><span class="section-number">4.4.23.1. </span>Mudflow and Sediment Transport Data<a class="headerlink" href="#mudflow-and-sediment-transport-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                               SED.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">SED.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
                        Line 1:  <b>SEDCHAR = ‘M’ VA VB YSA YSB SGSM XKX</b>
@@ -4883,7 +4805,7 @@ Notes:
 </div><br><br>
 
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                       SED.DAT File Example</pre></i></div>
+    <div class="dat-file-title">SED.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 M 0.000602 33.10 0.001720 29.50 2.74 0.00  <i>(Mudflow)</i>
@@ -4925,12 +4847,6 @@ G 4 2
 </div><br><br><p><strong>Variable Descriptions for the SED.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -5278,7 +5194,7 @@ The inflow node will not compute discharge to downstream cells until the basin v
 <h3><span class="section-number">4.4.25. </span>Levee and Failure Data<a class="headerlink" href="#levee-and-failure-data" title="Link to this heading"></a></h3>
 <blockquote>
 <div><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                                       LEVEE.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">LEVEE.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0.00 0.00           Line 1:     <b>RAISELEV ILEVFAIL</b>
@@ -5309,7 +5225,7 @@ Notes:
 </pre>
 </div></div></blockquote>
 <br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>LEVEE.DAT File Example</pre></i></div>
+    <div class="dat-file-title">LEVEE.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
  0.00 0
@@ -5347,12 +5263,6 @@ P ...
 </div><br><br><p><strong>Variable Descriptions for the LEVEE.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -5606,7 +5516,7 @@ ground elevation (flow depth) on the downstream side of the dam or levee.</p></l
 <section id="floodplain-cross-section-data">
 <h4><span class="section-number">4.4.26.1. </span>Floodplain Cross-section Data<a class="headerlink" href="#floodplain-cross-section-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                       FPXSEC.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">FPXSEC.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 P 0                 Line 1: <b>FPXSECHAR = ‘P’ NXPRT</b>
@@ -5616,7 +5526,7 @@ Notes:
  Line 2: Repeat this line for each cross-section.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                       FPXSEC.DAT File Example</pre></i></div>
+    <div class="dat-file-title">FPXSEC.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 P 0
@@ -5635,12 +5545,6 @@ X 3 ...
 </div><br><br><p><strong>Variable Descriptions for the FPXSEC.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -5767,7 +5671,7 @@ For example, if the cross-section orientation is East to West, the flow directio
 <section id="dam-and-levee-erosion-breach-data">
 <h4><span class="section-number">4.4.27.1. </span>Dam and Levee Erosion Breach Data<a class="headerlink" href="#dam-and-levee-erosion-breach-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                                       BREACH.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">BREACH.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
             Line 1: <b>IBR = ‘B1’   IBREACHSEDEQN   GBRATIO   GWEIRCOEF
@@ -5808,7 +5712,7 @@ Notes:
  Line 10:  Repeat this line for each fragility curve listing
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                           BREACH.DAT File Example</pre></i></div>
+    <div class="dat-file-title">BREACH.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 B1   4.0   2.0    2.95     0.50
@@ -5837,12 +5741,6 @@ F S3  ...
 </div><br><br><p><strong>Variable Descriptions for the BREACH.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -6458,13 +6356,13 @@ If Line 2 has a B2 identifier, then a prescribed breach location will be simulat
 <section id="floodplain-limiting-froude-numbers">
 <h4><span class="section-number">4.4.28.1. </span>Floodplain Limiting Froude Numbers<a class="headerlink" href="#floodplain-limiting-froude-numbers" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                   FPFROUDE.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">FPFROUDE.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 F 1 0.65 Line 1: <b>IFR = ‘F’ IDUM FROUDEFP (I = 1, NNOD)</b>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>FPFROUDE.DAT File Example</pre></i></div>
+    <div class="dat-file-title">FPFROUDE.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 F 1 0.65
@@ -6479,12 +6377,6 @@ F 108 0.90
 </div><br><br><p><strong>Variable Descriptions for the FPFROUDE.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -6526,7 +6418,7 @@ RGH file to MANNINGS_N.DAT.</p></li>
 <section id="storm-drain-data-file">
 <h4><span class="section-number">4.4.29.1. </span>Storm Drain Data File<a class="headerlink" href="#storm-drain-data-file" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                               SWMMFLO.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">SWMMFLO.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
       Line 1: <b>SWMMCHAR= ‘D’ SWMM_JT(I), SWMM_IDEN(I), INTYPE(I),
@@ -6535,28 +6427,18 @@ RGH file to MANNINGS_N.DAT.</p></li>
 D 14291 I37CP1WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>           SWMMFLO.DAT File Example</pre></i></div>
+    <div class="dat-file-title">SWMMFLO.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 D 14291 I37CP1WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
-
 D 14481 I37CP2WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
-
-D 13785 I14CP1WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.00
-
-D 13968 I14CP2WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.00
-
+D 13785 I14CP1WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.0
+D 13968 I14CP2WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.0
 D 14156 I15WTRCLRL 3 11.00 7.00 0.50 3.00 0 0.00
 </pre>
 </div><br><br><p><strong>Variable Descriptions for the SWMMFLO.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -6622,13 +6504,13 @@ Type 5 manhole inlets, SWMMheight = surcharge depth.</p>
 <tr class="row-even"><td><p>SWMM_IDEN(I)</p></td>
 <td><p><strong>c</strong></p></td>
 <td><p><strong>Alpha Numeric</strong></p></td>
-<td><p>Storm drain inlet name.
-Inlet name in the SWMM.inp file.
-Variable is not case sensitive.
-No spaces in data.</p>
-<p>Start the name with an i or I to indicate an inlet: im or IM for manholes.
-This is mandatory.
-(See comment 1)</p>
+<td><p>Storm drain inlet name.</p>
+<p>Inlet name in the SWMM.inp file.</p>
+<p>Variable is not case sensitive.</p>
+<p>No spaces in data.</p>
+<p>Start the name with an “I” to indicate an inlet: “IM” for manholes.
+This is mandatory.</p>
+<p>(See comment 1)</p>
 </td>
 </tr>
 <tr class="row-odd"><td><p>SWMMwidth(I)</p></td>
@@ -6729,7 +6611,7 @@ The feature switch allows a flap gate to be applied if flow is controlled and no
 <section id="storm-drain-type-4-rating-table-file">
 <h4><span class="section-number">4.4.30.1. </span>Storm Drain Type 4 Rating Table File<a class="headerlink" href="#storm-drain-type-4-rating-table-file" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                           SWMMFLO.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">SWMMFLO.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
        Line 1: <b>SWMMCHARRT=’D’   SWMM_JT(I)   STRUCTNAME_INLET</b>
@@ -6743,28 +6625,25 @@ S   7545   I4-38   1.5
 F   2   1   0   1
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>               SWMMFLO.DAT File Example</pre></i></div>
+    <div class="dat-file-title">SWMMFLORT.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
-D 14291 I37CP1WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
-
-D 14481 I37CP2WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
-
-D 13785 I14CP1WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.00
-
-D 13968 I14CP2WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.00
-
-D 14156 I15WTRCLRL 3 11.00 7.00 0.50 3.00 0 0.00
+D 35634 I4-37-32-26-1
+N 0.00   0.00
+N 0.17   0.24
+N 0.31   0.64
+N 0.36   0.80
+N 0.61   2.00
+N 0.88   4.00
+...
+S 17562 I4-37-32-41 1.00
+F 2 1 0 1
+S 20365 I4-37-32-44 1.00
+F 2 1 0 1
 </pre>
 </div><br><br><p><strong>Variable Descriptions for the SWMMFLORT.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -6816,10 +6695,11 @@ No spaces allowed in the name.</p></td>
 <td><p><strong>c</strong></p></td>
 <td><p><strong>N, D, S, F</strong></p></td>
 <td><p>Character line identifier.</p>
-<p>N = New line for rating table.
-D = Rating table lines.</p>
+<p>N = New line for rating table.</p>
+<p>D = Rating table lines.</p>
 <p>S = New line for generalized culvert equation.</p>
 <p>F = Detailed line for generalized culvert equation.</p>
+<p>Variable is case sensitive and it must be upper case.</p>
 </td>
 </tr>
 <tr class="row-odd"><td><p>SWMM_JT(I)</p></td>
@@ -6881,7 +6761,7 @@ The type of culvert entrances are:</p>
 <section id="storm-drain-outfall-data-file">
 <h4><span class="section-number">4.4.31.1. </span>Storm Drain Outfall Data File<a class="headerlink" href="#storm-drain-outfall-data-file" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                   SWMMOUTF.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">SWMMOUTF.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
      Line 1: <b>OUTF_NAME(JT)   OUTF_GRID(JT)   OUTF_FLO2DVOL(JT)</b>
@@ -6889,21 +6769,16 @@ The type of culvert entrances are:</p>
 OUTFALL1  14292    1
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>SWMMOUTF.DAT File Example</pre></i></div>
+    <div class="dat-file-title">SWMMOUTF.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 OUTFALL1  14292    1
+OUTFALL2  17586    0
 ...
 </pre>
 </div><br><br><p><strong>Variable Descriptions for the SWMMOUTF.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -6948,7 +6823,7 @@ Do not add spaces to the name.</p></li>
 <section id="storm-drain-blockage-method-file">
 <h4><span class="section-number">4.4.32.1. </span>Storm Drain Blockage Method File<a class="headerlink" href="#storm-drain-blockage-method-file" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>               SDCLOGGING.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">SDCLOGGING.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
             Line 1: <b>SWMMCHAR= ‘D’ SWMM_JT(I) SWMM_IDEN(I)
@@ -6957,7 +6832,7 @@ Do not add spaces to the name.</p></li>
 D 2694 I1 25 0.50
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>SDCLOGGING.DAT File Example</pre></i></div>
+    <div class="dat-file-title">SDCLOGGING.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 D 2694 I1 25 0.50
@@ -6970,12 +6845,6 @@ D 10257 I5 25 0.50
 </div><br><br><p><strong>Variable Descriptions for the SDCLOGGING.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7026,14 +6895,14 @@ The metal portion of the inlet grate is not included.</p></li>
 <section id="drop-box-volume-file">
 <span id="storm-drain-blockage-method-file-1"></span><h4><span class="section-number">4.4.33.1. </span>Drop Box Volume File<a class="headerlink" href="#drop-box-volume-file" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>               SWMMFLODROPBOX.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">SWMMFLODROPBOX.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 2694 I1 19.635      Line 1: <b>SWMMDBID SWMMNodeID SWMMDROPBOX(I)</b>
                             <i>I = Number of drop box nodes.</i>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>SWMMFLODROPBOX.DAT File Example</pre></i></div>
+    <div class="dat-file-title">SWMMFLODROPBOX.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 2694 I1 19.566
@@ -7045,12 +6914,6 @@ The metal portion of the inlet grate is not included.</p></li>
 </div><br><br><p><strong>Variable Descriptions for the SWMMFLODROPBOX.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p>VARIABLE</p></td>
 <td><p>FMT</p></td>
@@ -7088,7 +6951,7 @@ This file allows the user to create a non-uniform dropbox surface area for those
 </colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>Pipe Diameter (ft)</strong></p></td>
-<td><p><strong>Dropbox Surf Area (ft:sup:`2`)</strong></p></td>
+<td><p><strong>Dropbox Surface Area (ft²)</strong></p></td>
 </tr>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>19.635</p></td>
@@ -7114,13 +6977,13 @@ This file allows the user to create a non-uniform dropbox surface area for those
 <section id="spatially-variable-tolerance-values">
 <h4><span class="section-number">4.4.34.1. </span>Spatially Variable Tolerance Values<a class="headerlink" href="#spatially-variable-tolerance-values" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>   TOLSPATIAL.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">TOLSPATIAL.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 4554 0.12 Line 1: <b>IDUM (I) TOL</b>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>TOLSPATIAL.DAT File Example</pre></i></div>
+    <div class="dat-file-title">TOLSPATIAL.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 4554 0.5
@@ -7132,12 +6995,6 @@ This file allows the user to create a non-uniform dropbox surface area for those
 </div><br><br><p><strong>Variable Descriptions for the TOLSPATIAL.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7173,14 +7030,14 @@ It can be assigned spatially variable for the entire grid system.</p></li>
 <section id="water-surface-elevation-comparison">
 <h4><span class="section-number">4.4.35.1. </span>Water Surface Elevation Comparison<a class="headerlink" href="#water-surface-elevation-comparison" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>               WSURF.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">WSURF.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 10                  Line 1: <b>NWSGRIDS</b>
 4025 200.25         Line 2: <b>IGRIDXSEC(M) WSELEV(M)</b>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>WSURF.DAT File Example</pre></i></div>
+    <div class="dat-file-title">WSURF.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 10
@@ -7199,12 +7056,6 @@ It can be assigned spatially variable for the entire grid system.</p></li>
 </div><br><br><p><strong>Variable Descriptions for the WSURF.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7247,14 +7098,14 @@ It is created by the user in a text editor program.</p></li>
 <section id="water-surface-elevation-comparison-1">
 <span id="id37"></span><h4><span class="section-number">4.4.36.1. </span>Water Surface Elevation Comparison<a class="headerlink" href="#water-surface-elevation-comparison-1" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                   WSTIME.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">WSTIME.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 10                  Line 1: <b>NWSGRIDS</b>
 4025 200.25 12.5    Line 2: <b>IGRIDXSEC(M) WSELEVTIME(M) WSTIME(M)</b>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>WSTIME.DAT File Example</pre></i></div>
+    <div class="dat-file-title">WSTIME.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 10
@@ -7273,12 +7124,6 @@ It is created by the user in a text editor program.</p></li>
 </div><br><br><p><strong>Variable Descriptions for the WSTIME.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7326,13 +7171,13 @@ It is created by the user in a text editor program.</p></li>
 <section id="array-of-grid-elements-for-time-output">
 <h4><span class="section-number">4.4.37.1. </span>Array of Grid Elements for Time Output<a class="headerlink" href="#array-of-grid-elements-for-time-output" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre> TIMDEPCELL.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">TIMDEPCELL.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1521            Line 1: <b>IGRID(I)</b>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>TIMDEPCELL.DAT File Example</pre></i></div>
+    <div class="dat-file-title">TIMDEPCELL.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1521
@@ -7349,12 +7194,6 @@ It is created by the user in a text editor program.</p></li>
 </div><br><br><p><strong>Variable Descriptions for the TIMDEPCELL.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7364,7 +7203,9 @@ It is created by the user in a text editor program.</p></li>
 <tr class="row-even"><td><p>IGRID(I)</p></td>
 <td><p><strong>i</strong></p></td>
 <td><p><strong>1 - NNOD</strong></p></td>
-<td><p>Nodes selected to generate the variable time output.</p></td>
+<td><p>Nodes selected to generate the variable time output.</p>
+<p>Nodes must be in ascending order.</p>
+</td>
 </tr>
 </tbody>
 </table>
@@ -7384,13 +7225,13 @@ It is created by the user in a text editor.</p></li>
 <section id="spatially-variable-shallow-n-values">
 <h4><span class="section-number">4.4.38.1. </span>Spatially Variable Shallow N-Values<a class="headerlink" href="#spatially-variable-shallow-n-values" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>  SHALLOWN_SPATIAL.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">SHALLOWN_SPATIAL.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1521 0.100 Line 1: <b>IGRID(I) SHALLOWN(I)</b>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>SHALLOWN_SPATIAL.DAT File Example</pre></i></div>
+    <div class="dat-file-title">SHALLOWN_SPATIAL.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1521 0.200
@@ -7402,12 +7243,6 @@ It is created by the user in a text editor.</p></li>
 </div><br><br><p><strong>Variable Descriptions for the SHALLOWN_SPATIAL File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7445,15 +7280,36 @@ This roughness adjustment will slow the progression of the floodwave.
 It is valid for flow depths ranging from 0.5 ft (0.15 m) to 3 ft (1 m).
 For example, at 1 ft (0.3 m), the computed roughness will be about 1.31 times the assigned roughness for a flow depth of 3 ft.
 Assigning a ROUGHADJ value may reduce unexpected high Froude numbers.</p>
-<p>The following rules apply:</p>
-<blockquote>
-<div>If the<br>
-0.0 < flow depth < 0.2 ft (0.06 m)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = SHALLOWN value<br>
-0.2 ft (0.06 m) < flow depth < 0.5 ft (0.15 m)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = SHALLOWN/2<br>
-0.5 ft (0.15 m) < flow depth < 3 ft (1 m)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = n<sub>b</sub> * 1.5 * e<sup>-(0.4 depth/dmax)</sup><br>
-3 ft (1 m) < flow depth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = n-value in MANNINGS_N.DAT</div></blockquote>
 </li>
 </ol>
+<blockquote>
+<div><p>The following rules apply:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55.0%" />
+<col style="width: 45.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Flow Depth</p></th>
+<th class="head"><p>Manning’s n</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>0.0 &lt; depth &lt; 0.2 ft (0.06 m)</p></td>
+<td><p>n = SHALLOWN</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.2 ft (0.06 m) &lt; depth &lt; 0.5 ft (0.15 m)</p></td>
+<td><p>n = SHALLOWN / 2</p></td>
+</tr>
+<tr class="row-even"><td><p>0.5 ft (0.15 m) &lt; depth &lt; 3 ft (1 m)</p></td>
+<td><p><span class="math notranslate nohighlight">\(n = n_b \cdot 1.5 \cdot e^{-(0.4\,depth/dmax)}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>depth &gt; 3 ft (1 m)</p></td>
+<td><p>n-value in MANNINGS_N.DAT</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
 </section>
 </section>
 <section id="file-gutter-dat">
@@ -7461,7 +7317,7 @@ Assigning a ROUGHADJ value may reduce unexpected high Froude numbers.</p>
 <section id="floodplain-street-element-gutter-data">
 <h4><span class="section-number">4.4.39.1. </span>Floodplain Street Element Gutter Data<a class="headerlink" href="#floodplain-street-element-gutter-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                                   GUTTER.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">GUTTER.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 2  0.67   0.020                             Line 1:    <b>STRWIDTH  CURBHEIGHT   STREET_n-VALUE</b>
@@ -7474,7 +7330,7 @@ Notes:
  Repeat line 2 for each assigned gutter element.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>GUTTER.DAT File Example</pre></i></div>
+    <div class="dat-file-title">GUTTER.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 20.0 0.67 0.020
@@ -7494,12 +7350,6 @@ Notes:
 </div><br><br><p><strong>Variable Descriptions for the GUTTER File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7605,7 +7455,7 @@ This essentially increases the steady uniform n-value for open prismatic flow by
 <section id="building-collapse-parameters">
 <h4><span class="section-number">4.4.40.1. </span>Building Collapse Parameters<a class="headerlink" href="#building-collapse-parameters" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>               BUILDING_COLLAPSE.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">BUILDING_COLLAPSE.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0                           Line 2: <b>IARFSMASHGLOBAL</b>
@@ -7614,7 +7464,7 @@ This essentially increases the steady uniform n-value for open prismatic flow by
                                     IG = grid element</i>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>BUILDING_COLLAPSE.DAT File Example</pre></i></div>
+    <div class="dat-file-title">BUILDING_COLLAPSE.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0
@@ -7630,12 +7480,6 @@ This essentially increases the steady uniform n-value for open prismatic flow by
 </div><br><br><p><strong>Variable Descriptions for the BUILDING_COLLAPSE.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7687,7 +7531,7 @@ in the ARF.DAT file.</p></li>
 <section id="surface-water-rating-tables">
 <h4><span class="section-number">4.4.41.1. </span>Surface Water Rating Tables<a class="headerlink" href="#surface-water-rating-tables" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>                           OUTRC.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">OUTRC.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 N   13562              Line 1: <b>IVOLSTOCHAR   NNODSTOVO</b>
@@ -7696,7 +7540,7 @@ P   1.25   20.5        Line 2: <b>IVOLSTOCHAR   DEPTHRT(I,K)   VOLRT(I,K)</b>
                                K = Volume corresponding to I depths.</i>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>OUTRC.DAT File Example</pre></i></div>
+    <div class="dat-file-title">OUTRC.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 N 25146
@@ -7715,12 +7559,6 @@ P 1.00 2.50
 </div><br><br><p><strong>Variable Descriptions for the OUTRC.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7767,13 +7605,13 @@ The FLO-2D model will read this file if it is present.</p></li>
 <section id="array-of-interior-grid-elements">
 <h4><span class="section-number">4.4.42.1. </span>Array Of Interior Grid Elements<a class="headerlink" href="#array-of-interior-grid-elements" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>CHAN_INTERIOR_NODES.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">CHAN_INTERIOR_NODES.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1521 Line 1: <b>IGRID(I)</b>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>CHAN_INTERIOR_NODES.DAT File Example</pre></i></div>
+    <div class="dat-file-title">CHAN_INTERIOR_NODES.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 1521
@@ -7790,12 +7628,6 @@ The FLO-2D model will read this file if it is present.</p></li>
 </div><br><br><p><strong>Variable Descriptions for the CHAN_INTERIOR_NODES.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7826,14 +7658,14 @@ Use NotePad, NotePad++, or UltraEdit to make adjustments.</p></li>
 <section id="bridge-cross-sections">
 <h4><span class="section-number">4.4.43.1. </span>Bridge Cross-sections<a class="headerlink" href="#bridge-cross-sections" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>           BRIDGE_XSEC.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">BRIDGE_XSEC.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 X 6657                      Line 1: <b>XSECCHAR = 'X' IBRIDGE(I)</b>
 0.00 957.08 954.11          Line 2: <b>XUP(I,J) YUP(I,J) YB(I,J)</b>
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>      BRIDGE_XSEC.DAT File Example</pre></i></div>
+    <div class="dat-file-title">BRIDGE_XSEC.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 X 6657
@@ -7857,12 +7689,6 @@ X 6657
 </div><br><br><p><strong>Variable Descriptions for the BRIDGE_XSEC.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7909,17 +7735,17 @@ X 6657
 <section id="tailings-depth-data">
 <h4><span class="section-number">4.4.44.1. </span>Tailings Depth Data<a class="headerlink" href="#tailings-depth-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>           TAILINGS.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">TAILINGS.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 7659 10              Line 1: <b>JGRIDUMMY TAILINGSDEPTH(I)</b>
                             <i>I = grid element that has a tailings depth assigned.</i>
 
 Notes:
- Line 1: Repeat this line for each grid element has a tailings depth assigned.
-</pre
+ Line 1: Repeat this line for each grid element that has a tailings depth assigned.
+</pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>           TAILINGS.DAT File Example</pre></i></div>
+    <div class="dat-file-title">TAILINGS.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 7650 10
@@ -7930,12 +7756,6 @@ Notes:
 </div><br><br><p><strong>Variable Descriptions for the TAILINGS.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -7968,7 +7788,7 @@ One or multiple cells in the tailings dam storage area might have a different ta
 <section id="tailings-depth-and-cv-data">
 <h4><span class="section-number">4.4.45.1. </span>Tailings Depth and CV Data<a class="headerlink" href="#tailings-depth-and-cv-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>       TAILINGS_CV.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">TAILINGS_CV.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 7659 995 0.50           Line 1: <b>IDUM TAILINGSDEPTH(I) CVTFP(JTDUMMY)</b>
@@ -7978,7 +7798,7 @@ Notes:
  Line 1: Repeat this line for each grid element has a tailings depth assigned.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>               TAILINGS_CV.DAT File Example</pre></i></div>
+    <div class="dat-file-title">TAILINGS_CV.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 7650 10 0.5
@@ -7989,12 +7809,6 @@ Notes:
 </div><br><br><p><strong>Variable Descriptions for the TAILINGS_CV.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -8040,7 +7854,7 @@ Only a portion of the tailings will actually flow through the breach.</p></li>
 <section id="stacked-tailings-depth-data">
 <span id="tailings-depth-data-1"></span><h4><span class="section-number">4.4.46.1. </span>Stacked Tailings Depth Data<a class="headerlink" href="#stacked-tailings-depth-data" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>               TAILINGS_STACK_DEPTH.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">TAILINGS_STACK_DEPTH.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 7659 10 5 Line 1: <b>IDUM FPD(I) FPD_MUD(I)</b>
@@ -8051,7 +7865,7 @@ Notes:
  In CONT.DAT, If MUD = 2 FPD is water depth and FPD_MUD is the tailings depth
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>               TAILINGS_STACK_DEPTH.DAT File Example</pre></i></div>
+    <div class="dat-file-title">TAILINGS_STACK_DEPTH.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 Example MUD = 1
@@ -8069,12 +7883,6 @@ Example  MUD = 2
 </div><br><br><p><strong>Variable Descriptions for the TAILINGS_STACK_DEPTH.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -8130,7 +7938,7 @@ and the output interval TOUT = 0.001 hr in CONT.DAT.</p></li>
 <section id="low-impact-development-lid-data-file">
 <h4><span class="section-number">4.4.47.1. </span>Low Impact Development (LID) Data File<a class="headerlink" href="#low-impact-development-lid-data-file" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>       LID_VOLUME.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">LID_VOLUME.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 7659 10 Line 1: <b>IDUM LIDVOLUMEMAX(J)</b>
@@ -8141,7 +7949,7 @@ Notes:
 Line 1: Repeat this line for each grid element has an LID volume.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>        LID_VOLUME.DAT File Example</pre></i></div>
+    <div class="dat-file-title">LID_VOLUME.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 7650 10
@@ -8152,12 +7960,6 @@ Line 1: Repeat this line for each grid element has an LID volume.
 </div><br><br><p><strong>Variable Descriptions for the LID_VOLUME.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -8194,7 +7996,7 @@ DAT data to represent a LID storage volume because the flow depth will be not ad
 <section id="multiple-domain-data-file">
 <h4><span class="section-number">4.4.48.1. </span>Multiple Domain Data File<a class="headerlink" href="#multiple-domain-data-file" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>        MULTDOMAIN.DAT File Variables</pre></i></div>
+    <div class="dat-file-title">MULTDOMAIN.DAT File Variables</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 N 6 Line 1: <b>OUTCHAR = 'N' NOFDOWNSDOMAIN</b>
@@ -8205,7 +8007,7 @@ Notes:
  Line 1: This number is the number of the downstream domain
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>           MULTDOMAIN.DAT File Example</pre></i></div>
+    <div class="dat-file-title">MULTDOMAIN.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 N 1
@@ -8223,12 +8025,6 @@ D 91 11
 </div><br><br><p><strong>Variable Descriptions for the MULTDOMAIN.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
@@ -8278,7 +8074,7 @@ entire simulation, then the cell will not be written to the output file.</p></li
 <section id="steep-slope-n-value-data-file">
 <h4><span class="section-number">4.4.49.1. </span>Steep Slope N-Value Data File<a class="headerlink" href="#steep-slope-n-value-data-file" title="Link to this heading"></a></h4>
 <div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>       STEEP_SLOPEN.DAT File Variables</pre></i></div>
+    <div><i>:<pre>STEEP_SLOPEN.DAT File Variables</pre></i></div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 0               Line 1: <b>ISTEEPN_GLOBAL</b>
@@ -8288,7 +8084,7 @@ Notes:
  Line 2: Repeat this line for each grid element has a steep slope.
 </pre>
 </div><br><br><div style="border:2px solid black;padding:5px;display:inline-block;">
-    <div><i><pre>     STEEP_SLOPEN.DAT File Example</pre></i></div>
+    <div class="dat-file-title">STEEP_SLOPEN.DAT File Example</div>
     <hr style="margin:4px 0;border:2px solid black;">
 <pre>
 2
@@ -8300,12 +8096,6 @@ Notes:
 </div><br><br><p><strong>Variable Descriptions for the STEEP_SLOPEN.DAT File</strong></p>
 <p>(s) Switch (i) = Integer variable (r) = Real variable (c) = Character</p>
 <table class="docutils align-default">
-<colgroup>
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-<col style="width: 25.0%" />
-</colgroup>
 <tbody>
 <tr class="row-odd"><td><p><strong>VARIABLE</strong></p></td>
 <td><p><strong>FMT</strong></p></td>
