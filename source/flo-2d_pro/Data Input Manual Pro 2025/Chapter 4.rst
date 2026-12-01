@@ -752,24 +752,22 @@ System Control Data
 
    * - XARF
      - r
-     - **0.0
-       - 1.0**
-     - Global area reduction factor applied to all grid elements. This factor reduces the
+     - **0.0 - 1.0**
+     - Global area reduction factor applied to all grid elements.
+       Reduces the grid element surface area available for flood
+       volume storage to account for irregular surface topography,
+       dense vegetation, or other obstructions.
 
-       grid element surface area available for flood volume storage.
+       * XARF = 0.0: The entire grid element surface area is
+         available for flood storage.
+       * 0.0 < XARF < 1.0: A fraction of the grid element
+         surface area is unavailable for flood storage.
 
-       XARF can be used to account irregular surface topography, dense vegetation or other features.
+       For example, XARF = 0.10 reduces the available flood
+       storage area of each grid element by 10%.
 
-       Range: 0 < XARF < 1.0.
-       A typical value for XARF of 0.10 indicates that 10% of each grid element surface is not
-
-       available for flood storage.
-
-       The XARF value is overridden by the ARF variable specified for the individual grid elements
-
-       in the ARF.DAT file.
-
-       Assign XARF = 0. to flood the entire surface area of the grid elements.
+       The global XARF value is overridden by the individual
+       grid element ARF values assigned in the ARF.DAT file.
 
    * - XCONC
      - r
