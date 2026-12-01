@@ -7766,6 +7766,7 @@ Storm Drain Outfall Data File
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     OUTFALL1  14292    1
+    OUTFALL2  17586    0
     ...
     </pre>
     </div>
@@ -8352,6 +8353,8 @@ Array of Grid Elements for Time Output
      - **i**
      - **1 - NNOD**
      - Nodes selected to generate the variable time output.
+
+       Nodes must be in ascending order. 
 
 
 **Instructional Comments for the TIMDEPCELL.DAT File**
