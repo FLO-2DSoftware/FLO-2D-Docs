@@ -273,7 +273,7 @@ System Control Data
 .. raw:: html
 
     <div style="border:2px solid black; padding:5px; display:inline-block;">
-        <div><i><pre>                                 CONT.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">CONT.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
      24.0 0.10 2 0 0                    Line 1: <b> SIMUL TOUT LGPLOT METRIC IBACKUP</b>
@@ -302,7 +302,7 @@ System Control Data
 .. raw:: html
 
     <div style="border:2px solid black; padding:5px; display:inline-block;">
-        <div><i><pre>    CONT.DAT File Example</pre></i></div>
+        <div class="dat-file-title">CONT.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     24.0 0.10 2 0 0
@@ -909,7 +909,7 @@ Numerical Stability Control Data
 .. raw:: html
 
     <div style="border:2px solid black; padding:5px; display:inline-block;">
-        <div><i><pre>                           TOLER.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">TOLER.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0.1  0.00                   Line 1: <b>TOLGLOBAL   DEPTOL</b>
@@ -925,7 +925,7 @@ Numerical Stability Control Data
 .. raw:: html
 
     <div style="border:2px solid black; padding:5px; display:inline-block;">
-        <div><i><pre>TOLER.DAT File Example</pre></i></div>
+        <div class="dat-file-title">TOLER.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0.1 0.00
@@ -1094,7 +1094,7 @@ Floodplain Grid Element Data
 .. raw:: html
 
     <div style="border:2px solid black; padding:5px; display:inline-block;">
-        <div><i><pre>                                   FPLAIN.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">FPLAIN.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1 0 2 10 0 0.060 4005.23 Line 1:    <b>DUM FP(I, J) FP(1, 5) FP(1,6)</b>
@@ -1290,7 +1290,7 @@ Floodplain Grid Element n-Value Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>   MANNINGS_N.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">MANNINGS_N.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1 0.04      Line 1: <b>DUM   FP(I, J)</b>
@@ -1315,7 +1315,7 @@ Floodplain Grid Element n-Value Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>MANNINGS_N.DAT File Example</pre></i></div>
+        <div class="dat-file-title">MANNINGS_N.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1 0.040
@@ -1394,7 +1394,7 @@ Topographical Elevation Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                                       TOPO.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">TOPO.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     551397.50 44608.95 6.00                                   <b>Line 1:    XCOORD(I), YCOORD(I) FP(I, J)</b>
@@ -1415,7 +1415,7 @@ Topographical Elevation Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre> TOPO.DAT File Example</pre></i></div>
+        <div class="dat-file-title">TOPO.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     551397.50 44608.95 6.00
@@ -1491,7 +1491,7 @@ Inflow Hydrograph Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;dispay:inline-block;">
-        <div><i><pre>                                                   INFLOW.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">INFLOW.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0 4335                  Line 1: <b>IHOURDAILY IDEPLT</b>
@@ -1522,7 +1522,7 @@ Inflow Hydrograph Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>INFLOW.DAT File Example</pre></i></div>
+        <div class="dat-file-title">INFLOW.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0 4335
@@ -1770,7 +1770,7 @@ Outflow Hydrograph Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                                               OUTFLOW.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">OUTFLOW.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
         <pre>
         K   374                 Line 1: <b>OUTCHAR = ‘K’ KOUT</b>
@@ -1806,7 +1806,7 @@ Outflow Hydrograph Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>OUTFLOW.DAT File Example</pre></i></div>
+        <div class="dat-file-title">OUTFLOW.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     K   374
@@ -2016,7 +2016,7 @@ Rainfall Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                           RAIN.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">RAIN.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0   0                           Line 1: <b>IRAINREAL, IRAINBUILDING</b>
@@ -2044,7 +2044,7 @@ Rainfall Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>   RAIN.DAT File Example</pre></i></div>
+        <div class="dat-file-title">RAIN.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
      0    0
@@ -2220,7 +2220,7 @@ Realtime Rainfall Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                           RAINCELL.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">RAINCELL.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     15   96  1/1/2000     12:00:00 AM   1/2/2000     12:00:00 AM
@@ -2236,7 +2236,7 @@ Realtime Rainfall Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                           RAINCELL.DAT File Example</pre></i></div>
+        <div class="dat-file-title">RAINCELL.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
      1             73           4/17/2013     12:00:00 AM   4/20/2013     2:00:00 AM
@@ -2342,7 +2342,7 @@ Realtime Rainfall Data Map
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>           FLO2DRAINCELL.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">FLO2DRAINCELL.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1   10055330    Line 1: IRAINDUM (I)   NXRDGD(I)
@@ -2357,7 +2357,7 @@ Realtime Rainfall Data Map
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>FLO2DRAINCELL.DAT File Example</pre></i></div>
+        <div class="dat-file-title">FLO2DRAINCELL.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1 10055330
@@ -2422,7 +2422,7 @@ Realtime Rainfall Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                           RAINCELLRAW.DAT File Variables </pre></i></div>
+        <div class="dat-file-title">RAINCELLRAW.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     15min   96 intervals          Line 1: RAININTIME   IRINTERS
@@ -2438,7 +2438,7 @@ Realtime Rainfall Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre> RAINCELLRAW.DAT File Example </pre></i></div>
+        <div class="dat-file-title">RAINCELLRAW.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
      15min  96 intervals
@@ -2531,7 +2531,7 @@ Infiltration Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                                       INFIL.DAT File Variables </pre></i></div>
+        <div class="dat-file-title">INFIL.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     3                                  Line 1:  <b>INFMETHOD</b>
@@ -2575,7 +2575,7 @@ Infiltration Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>               INFIL.DAT File Example </pre></i></div>
+        <div class="dat-file-title">INFIL.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     3
@@ -2998,7 +2998,7 @@ Evaporation Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                                   EVAPOR.DAT File Variables </pre></i></div>
+        <div class="dat-file-title">EVAPOR.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     5   1   0.00               Line 1: <b>IEVAPMONTH   IDAY   CLOCKTIME</b>
@@ -3024,7 +3024,7 @@ Evaporation Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>EVAPOR.DAT File Example</pre></i></div>
+        <div class="dat-file-title">EVAPOR.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     5   1   0.00
@@ -3110,7 +3110,7 @@ Channel Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                                   CHAN.DAT File Variables </pre></i></div>
+        <div class="dat-file-title">CHAN.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
            Line 1: <b>DEPINITIAL(K) FROUDC(K) ROUGHADJ ISEDN(K)</b>
@@ -3161,7 +3161,7 @@ Channel Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                               CHAN.DAT File Example</pre></i></div>
+        <div class="dat-file-title">CHAN.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0.00 0.60 0.40
@@ -3622,7 +3622,7 @@ Channel Bank Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                           CHANBANK.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">CHANBANK.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     26 99 Line 1: <b>LEFTBANK(K) RIGHTBANK (K)</b> <i>K = 1, number of channel elements</i>
@@ -3642,7 +3642,7 @@ Channel Bank Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>CHANBANK.DAT File Example</pre></i></div>
+        <div class="dat-file-title">CHANBANK.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     26      99
@@ -3723,7 +3723,7 @@ Cross-section Data
    .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                               XSEC.DAT File Variables </pre></i></div>
+        <div class="dat-file-title">XSEC.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     X 1 X-CI-27.1                    Line 1: <b>XSECCHAR = ‘X’ NXSECUM(I) XSECNAME(I) I=1, ..</b>
@@ -3747,7 +3747,7 @@ Cross-section Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre> XSEC.DAT File Example </pre></i></div>
+        <div class="dat-file-title">XSEC.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     X   1 X-CI-27.1
@@ -3853,7 +3853,7 @@ Hydraulic Structure Data - Culverts, Bridges, Weirs, Etc.
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                                               HYSTRUC.DAT File Variables </pre></i></div>
+        <div class="dat-file-title">HYSTRUC.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
             Line 1:   <b>STRUCHAR = ‘S’ STRUCTNAME IFPORCHAN(I) ICURVTABLE(I) INFLONOD(I) OUTFLONOD(I) INOUTCONT(I) HEADREFEL(I)
@@ -3898,7 +3898,7 @@ Hydraulic Structure Data - Culverts, Bridges, Weirs, Etc.
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                           HYSTRUC.DAT File Notes</pre></i></div>
+        <div class="dat-file-title">HYSTRUC.DAT File Notes</div>
         <hr style="margin:4px 0;border:2px solid black;">
         <pre>
     Notes:
@@ -3923,7 +3923,7 @@ Hydraulic Structure Data - Culverts, Bridges, Weirs, Etc.
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>           HYSTRUC.DAT File Example</pre></i></div>
+        <div class="dat-file-title">HYSTRUC.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     S BridgeA 1 0 1713 1827 0 4425.23 0.0 0.0
@@ -4525,7 +4525,7 @@ Submergence Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                   SUBMERGE_FACTOR.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">SUBMERGE_FACTOR.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1181 1.2 Line 1:    <b>CELL SUBM_ADJ(I)</b>
@@ -4543,7 +4543,7 @@ Submergence Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>SUBMERGE_FACTOR.DAT File Example</pre></i></div>
+        <div class="dat-file-title">SUBMERGE_FACTOR.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1811 1.2
@@ -4626,7 +4626,7 @@ Street Data
    .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                               STREET.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">STREET.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0.025 1 1.7 0.667 40        Line 1: <b>STRMAN ISTRFLO STRFNO DEPX WIDST</b>
@@ -4656,7 +4656,7 @@ Street Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>STREET.DAT File Example</pre></i></div>
+        <div class="dat-file-title">STREET.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0.025 1 1.7 0.667 40
@@ -4879,7 +4879,7 @@ Floodplain Area Width Reduction Data
    .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                               ARF.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">ARF.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     S 0                                 Line 1: <b>ITTCHAR = ‘S’ ARFBLOCKMOD</b>
@@ -4901,7 +4901,7 @@ Floodplain Area Width Reduction Data
     <br><br>
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>ARF.DAT File Example</pre></i></div>
+        <div class="dat-file-title">ARF.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     S 0.
@@ -5069,7 +5069,7 @@ Multiple Channel (rill and Gully) Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                           MULT.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">MULT.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
                            Line 1: <b>WMC WDRALL DMALL NODCHNSALL XNMULTALL
@@ -5092,7 +5092,7 @@ Multiple Channel (rill and Gully) Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>       MULT.DAT File Example</pre></i></div>
+        <div class="dat-file-title">MULT.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0 0.0 5.0 1 0.04 0.00 0.00 0.0
@@ -5272,7 +5272,7 @@ Multiple Channel Data (rill and Gully) Data Simplified
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                       SIMPLE_MULT.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">SIMPLE_MULT.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0.025               Line 1: <b>XNMULTTRICHN</b>
@@ -5289,7 +5289,7 @@ Multiple Channel Data (rill and Gully) Data Simplified
     <br><br>
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>SIMPLE_MULT.DAT File Example</pre></i></div>
+        <div class="dat-file-title">SIMPLE_MULT.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0.060
@@ -5374,7 +5374,7 @@ Mudflow and Sediment Transport Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                               SED.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">SED.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
                            Line 1:  <b>SEDCHAR = ‘M’ VA VB YSA YSB SGSM XKX</b>
@@ -5413,7 +5413,7 @@ Mudflow and Sediment Transport Data
     <br><br>
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                       SED.DAT File Example</pre></i></div>
+        <div class="dat-file-title">SED.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     M 0.000602 33.10 0.001720 29.50 2.74 0.00  <i>(Mudflow)</i>
@@ -5903,7 +5903,7 @@ Levee and Failure Data
    .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                                       LEVEE.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">LEVEE.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0.00 0.00           Line 1:     <b>RAISELEV ILEVFAIL</b>
@@ -5941,7 +5941,7 @@ Levee and Failure Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>LEVEE.DAT File Example</pre></i></div>
+        <div class="dat-file-title">LEVEE.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
      0.00 0
@@ -6290,7 +6290,7 @@ Floodplain Cross-section Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                       FPXSEC.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">FPXSEC.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     P 0                 Line 1: <b>FPXSECHAR = ‘P’ NXPRT</b>
@@ -6308,7 +6308,7 @@ Floodplain Cross-section Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                       FPXSEC.DAT File Example</pre></i></div>
+        <div class="dat-file-title">FPXSEC.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     P 0
@@ -6481,7 +6481,7 @@ Dam and Levee Erosion Breach Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                                       BREACH.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">BREACH.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
                 Line 1: <b>IBR = ‘B1’   IBREACHSEDEQN   GBRATIO   GWEIRCOEF
@@ -6530,7 +6530,7 @@ Dam and Levee Erosion Breach Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                           BREACH.DAT File Example</pre></i></div>
+        <div class="dat-file-title">BREACH.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     B1   4.0   2.0    2.95     0.50
@@ -7283,7 +7283,7 @@ Floodplain Limiting Froude Numbers
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                   FPFROUDE.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">FPFROUDE.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     F 1 0.65 Line 1: <b>IFR = ‘F’ IDUM FROUDEFP (I = 1, NNOD)</b>
@@ -7297,7 +7297,7 @@ Floodplain Limiting Froude Numbers
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>FPFROUDE.DAT File Example</pre></i></div>
+        <div class="dat-file-title">FPFROUDE.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     F 1 0.65
@@ -7368,7 +7368,7 @@ Storm Drain Data File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                               SWMMFLO.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">SWMMFLO.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
           Line 1: <b>SWMMCHAR= ‘D’ SWMM_JT(I), SWMM_IDEN(I), INTYPE(I),
@@ -7385,7 +7385,7 @@ Storm Drain Data File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>           SWMMFLO.DAT File Example</pre></i></div>
+        <div class="dat-file-title">SWMMFLO.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     D 14291 I37CP1WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
@@ -7582,7 +7582,7 @@ Storm Drain Type 4 Rating Table File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                           SWMMFLO.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">SWMMFLO.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
            Line 1: <b>SWMMCHARRT=’D’   SWMM_JT(I)   STRUCTNAME_INLET</b>
@@ -7604,7 +7604,7 @@ Storm Drain Type 4 Rating Table File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>               SWMMFLO.DAT File Example</pre></i></div>
+        <div class="dat-file-title">SWMMFLO.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     D 14291 I37CP1WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
@@ -7747,7 +7747,7 @@ Storm Drain Outfall Data File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                   SWMMOUTF.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">SWMMOUTF.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
          Line 1: <b>OUTF_NAME(JT)   OUTF_GRID(JT)   OUTF_FLO2DVOL(JT)</b>
@@ -7763,7 +7763,7 @@ Storm Drain Outfall Data File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>SWMMOUTF.DAT File Example</pre></i></div>
+        <div class="dat-file-title">SWMMOUTF.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     OUTFALL1  14292    1
@@ -7834,7 +7834,7 @@ Storm Drain Blockage Method File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>               SDCLOGGING.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">SDCLOGGING.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
                 Line 1: <b>SWMMCHAR= ‘D’ SWMM_JT(I) SWMM_IDEN(I)
@@ -7851,7 +7851,7 @@ Storm Drain Blockage Method File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>SDCLOGGING.DAT File Example</pre></i></div>
+        <div class="dat-file-title">SDCLOGGING.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     D 2694 I1 25 0.50
@@ -7931,7 +7931,7 @@ Drop Box Volume File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>               SWMMFLODROPBOX.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">SWMMFLODROPBOX.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     2694 I1 19.635      Line 1: <b>SWMMDBID SWMMNodeID SWMMDROPBOX(I)</b>
@@ -7946,7 +7946,7 @@ Drop Box Volume File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>SWMMFLODROPBOX.DAT File Example</pre></i></div>
+        <div class="dat-file-title">SWMMFLODROPBOX.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     2694 I1 19.566
@@ -8036,7 +8036,7 @@ Spatially Variable Tolerance Values
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>   TOLSPATIAL.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">TOLSPATIAL.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     4554 0.12 Line 1: <b>IDUM (I) TOL</b>
@@ -8050,7 +8050,7 @@ Spatially Variable Tolerance Values
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>TOLSPATIAL.DAT File Example</pre></i></div>
+        <div class="dat-file-title">TOLSPATIAL.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     4554 0.5
@@ -8112,7 +8112,7 @@ Water Surface Elevation Comparison
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>               WSURF.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">WSURF.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     10                  Line 1: <b>NWSGRIDS</b>
@@ -8127,7 +8127,7 @@ Water Surface Elevation Comparison
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>WSURF.DAT File Example</pre></i></div>
+        <div class="dat-file-title">WSURF.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     10
@@ -8205,7 +8205,7 @@ Water Surface Elevation Comparison
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                   WSTIME.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">WSTIME.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     10                  Line 1: <b>NWSGRIDS</b>
@@ -8220,7 +8220,7 @@ Water Surface Elevation Comparison
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>WSTIME.DAT File Example</pre></i></div>
+        <div class="dat-file-title">WSTIME.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     10
@@ -8301,7 +8301,7 @@ Array of Grid Elements for Time Output
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre> TIMDEPCELL.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">TIMDEPCELL.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1521            Line 1: <b>IGRID(I)</b>
@@ -8315,7 +8315,7 @@ Array of Grid Elements for Time Output
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>TIMDEPCELL.DAT File Example</pre></i></div>
+        <div class="dat-file-title">TIMDEPCELL.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1521
@@ -8376,7 +8376,7 @@ Spatially Variable Shallow N-Values
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>  SHALLOWN_SPATIAL.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">SHALLOWN_SPATIAL.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1521 0.100 Line 1: <b>IGRID(I) SHALLOWN(I)</b>
@@ -8390,7 +8390,7 @@ Spatially Variable Shallow N-Values
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>SHALLOWN_SPATIAL.DAT File Example</pre></i></div>
+        <div class="dat-file-title">SHALLOWN_SPATIAL.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1521 0.200
@@ -8485,7 +8485,7 @@ Floodplain Street Element Gutter Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                                   GUTTER.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">GUTTER.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     2  0.67   0.020                             Line 1:    <b>STRWIDTH  CURBHEIGHT   STREET_n-VALUE</b>
@@ -8506,7 +8506,7 @@ Floodplain Street Element Gutter Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>GUTTER.DAT File Example</pre></i></div>
+        <div class="dat-file-title">GUTTER.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     20.0 0.67 0.020
@@ -8644,7 +8644,7 @@ Building Collapse Parameters
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>               BUILDING_COLLAPSE.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">BUILDING_COLLAPSE.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0                           Line 2: <b>IARFSMASHGLOBAL</b>
@@ -8661,7 +8661,7 @@ Building Collapse Parameters
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>BUILDING_COLLAPSE.DAT File Example</pre></i></div>
+        <div class="dat-file-title">BUILDING_COLLAPSE.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0
@@ -8752,7 +8752,7 @@ Surface Water Rating Tables
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>                           OUTRC.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">OUTRC.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     N   13562              Line 1: <b>IVOLSTOCHAR   NNODSTOVO</b>
@@ -8769,7 +8769,7 @@ Surface Water Rating Tables
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>OUTRC.DAT File Example</pre></i></div>
+        <div class="dat-file-title">OUTRC.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     N 25146
@@ -8850,7 +8850,7 @@ Array Of Interior Grid Elements
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>CHAN_INTERIOR_NODES.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">CHAN_INTERIOR_NODES.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1521 Line 1: <b>IGRID(I)</b>
@@ -8864,7 +8864,7 @@ Array Of Interior Grid Elements
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>CHAN_INTERIOR_NODES.DAT File Example</pre></i></div>
+        <div class="dat-file-title">CHAN_INTERIOR_NODES.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1521
@@ -8924,7 +8924,7 @@ Bridge Cross-sections
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>           BRIDGE_XSEC.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">BRIDGE_XSEC.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     X 6657                      Line 1: <b>XSECCHAR = 'X' IBRIDGE(I)</b>
@@ -8939,7 +8939,7 @@ Bridge Cross-sections
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>      BRIDGE_XSEC.DAT File Example</pre></i></div>
+        <div class="dat-file-title">BRIDGE_XSEC.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     X 6657
@@ -9024,7 +9024,7 @@ Tailings Depth Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>           TAILINGS.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">TAILINGS.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     7659 10              Line 1: <b>JGRIDUMMY TAILINGSDEPTH(I)</b>
@@ -9042,7 +9042,7 @@ Tailings Depth Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>           TAILINGS.DAT File Example</pre></i></div>
+        <div class="dat-file-title">TAILINGS.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     7650 10
@@ -9100,7 +9100,7 @@ Tailings Depth and CV Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>       TAILINGS_CV.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">TAILINGS_CV.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     7659 995 0.50           Line 1: <b>IDUM TAILINGSDEPTH(I) CVTFP(JTDUMMY)</b>
@@ -9118,7 +9118,7 @@ Tailings Depth and CV Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>               TAILINGS_CV.DAT File Example</pre></i></div>
+        <div class="dat-file-title">TAILINGS_CV.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     7650 10 0.5
@@ -9192,7 +9192,7 @@ Stacked Tailings Depth Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>               TAILINGS_STACK_DEPTH.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">TAILINGS_STACK_DEPTH.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     7659 10 5 Line 1: <b>IDUM FPD(I) FPD_MUD(I)</b>
@@ -9211,7 +9211,7 @@ Stacked Tailings Depth Data
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>               TAILINGS_STACK_DEPTH.DAT File Example</pre></i></div>
+        <div class="dat-file-title">TAILINGS_STACK_DEPTH.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     Example MUD = 1
@@ -9295,7 +9295,7 @@ Low Impact Development (LID) Data File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>       LID_VOLUME.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">LID_VOLUME.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     7659 10 Line 1: <b>IDUM LIDVOLUMEMAX(J)</b>
@@ -9314,7 +9314,7 @@ Low Impact Development (LID) Data File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>        LID_VOLUME.DAT File Example</pre></i></div>
+        <div class="dat-file-title">LID_VOLUME.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     7650 10
@@ -9375,7 +9375,7 @@ Multiple Domain Data File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>        MULTDOMAIN.DAT File Variables</pre></i></div>
+        <div class="dat-file-title">MULTDOMAIN.DAT File Variables</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     N 6 Line 1: <b>OUTCHAR = 'N' NOFDOWNSDOMAIN</b>
@@ -9393,7 +9393,7 @@ Multiple Domain Data File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>           MULTDOMAIN.DAT File Example</pre></i></div>
+        <div class="dat-file-title">MULTDOMAIN.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     N 1
@@ -9477,7 +9477,7 @@ Steep Slope N-Value Data File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>       STEEP_SLOPEN.DAT File Variables</pre></i></div>
+        <div><i>:<pre>STEEP_SLOPEN.DAT File Variables</pre></i></div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     0               Line 1: <b>ISTEEPN_GLOBAL</b>
@@ -9496,7 +9496,7 @@ Steep Slope N-Value Data File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div><i><pre>     STEEP_SLOPEN.DAT File Example</pre></i></div>
+        <div class="dat-file-title">STEEP_SLOPEN.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     2

@@ -146,3 +146,11 @@ img {
 .wy-table-responsive table td:last-child p:not(:last-child) {
     margin-bottom: 12px !important;
 }
+
+/* DAT file example titles */
+.dat-file-title {
+    text-align: center;
+    font-style: italic;
+    font-weight: bold;
+    padding: 4px 0;
+}
