@@ -1,92 +1,26 @@
-/* Custom styles for FLO-2D Documentation */
+/* FLO-2D Documentation | Custom Sphinx styles
+   Theme-specific overrides are grouped with their related components. */
+
+/* ============================================================
+   01. Page layout
+   Set the maximum width of the documentation content.
+   ============================================================ */
+
 .wy-nav-content {
     max-width: 1200px;
 }
 
-/* Customize chapter-based equation numbering design */
+/* ============================================================
+   02. Headings and navigation
+   Hide generated chapter numbers and format custom heading classes.
+   ============================================================ */
 
-/* Align Sphinx equation numbers to the RIGHT of the equation */
-div.math {
-  display: flex;
-  align-items: center;
-  justify-content: center; /* center the whole block first */
-  margin: 1em 0;
-  gap: 1em; /* space between equation and number */
+h1>.section-number {
+    display: none;
 }
 
-div.math .eqno {
-  order: 2; /* make sure it's after the equation */
-  margin-left: 1em;
-  color: #000;
-  font-size: 90%;
-  white-space: nowrap;
-}
-
-div.math mjx-container {
-  order: 1;
-  flex-shrink: 1;
-  text-align: right;
-}
-
-/* Hide the section number prefix (e.g., "1.") in chapter headings */
-h1 > .section-number{
-  display: none;
-}
-
-/* Hide section number in the breadcrumbs only */
 .wy-breadcrumbs .section-number {
-  display: none;
-}
-
-/* Remove the default border and background from sphinx-design dropdowns [Hydrology tutorial, Infiltration 07/10/2025] */
-
-/* Remove card-like background and border from sphinx-design dropdowns */
-details.sd-dropdown {
-    background: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 0 1em 0 !important;
-    border-radius: 0 !important;
-}
-
-/* Fix any inherited card class (used internally by sphinx-design) */
-details.sd-dropdown.sd-card {
-    background: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-}
-
-/* Style the dropdown summary/title */
-details.sd-dropdown summary {
-    padding: 0 !important;
-    background: none !important;
-    border: none !important;
-    box-shadow: none !important;
-    font-weight: bold;
-    font-size: 1.05em;
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
-    cursor: pointer;
-    justify-content: flex-start !important;
-}
-
-/* Add custom left arrow manually */
-details.sd-dropdown summary::before {
-    content: "▶";
-    color: #005a9c;
-    font-size: 0.9em;
-}
-
-details.sd-dropdown[open] summary::before {
-    content: "▼";
-}
-
-/* Remove SVGs inside the summary (edge case) */
-details.sd-dropdown summary svg {
-    display: none !important;
+    display: none;
 }
 
 .h3 {
@@ -102,52 +36,200 @@ details.sd-dropdown summary svg {
     color: #444;
 }
 
-/* Changes made on 19th July 2025 to allow toggling methods for Green-Ampt Infiltration */
+html[data-theme="dark"] .h4 {
+    color: #c1c1c1;
+}
 
-/* Default closed arrow for all dropdowns */
+/* ============================================================
+   03. Equations
+   Arrange MathJax equations and equation numbers; retain dark-mode contrast.
+   ============================================================ */
+
+div.math {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1em 0;
+    gap: 1em;
+}
+
+/* Place the equation number after the equation. */
+div.math .eqno {
+    order: 2;
+    margin-left: 1em;
+    color: #000;
+    font-size: 90%;
+    white-space: nowrap;
+}
+
+div.math mjx-container {
+    order: 1;
+    flex-shrink: 1;
+    text-align: right;
+}
+
+html[data-theme="dark"] div.math .eqno {
+    color: #c1c1c1;
+}
+
+/* ============================================================
+   04. Expandable dropdowns
+   Remove sphinx-design card styling and use custom arrows. Preserve nested dropdown selector precedence (Green-Ampt tutorial).
+   ============================================================ */
+
+/* Remove the default card appearance. */
+details.sd-dropdown {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 0 1em 0 !important;
+    border-radius: 0 !important;
+}
+
+/* Override the additional card class. */
+details.sd-dropdown.sd-card {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+/* Format the clickable dropdown title. */
+details.sd-dropdown summary {
+    padding: 0 !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-weight: bold;
+    font-size: 1.05em;
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    cursor: pointer;
+    justify-content: flex-start !important;
+}
+
+/* Display the closed-state arrow. */
 details.sd-dropdown summary::before {
     content: "▶";
     color: #005a9c;
     font-size: 0.9em;
 }
 
-/* Open arrow only when [open] attribute is actually present */
-details.sd-dropdown[open] > summary::before {
+/* Display the open-state arrow. */
+details.sd-dropdown[open] summary::before {
+    content: "▼";
+}
+
+/* Hide the built-in SVG icon. */
+details.sd-dropdown summary svg {
+    display: none !important;
+}
+
+/* Prioritize the open state of the immediate dropdown. */
+details.sd-dropdown[open]>summary::before {
     content: "▼" !important;
 }
 
-/* Fallback fix for nested dropdowns that don't use <details> properly */
+/* Fallback closed state for ARIA-controlled summaries. */
 details.sd-dropdown summary:not([aria-expanded="true"])::before {
     content: "▶";
 }
+
+/* Fallback open state for ARIA-controlled summaries. */
 details.sd-dropdown summary[aria-expanded="true"]::before {
     content: "▼";
 }
 
-/* 19/07/2025 image-text spacing */
-/* Add space after images to separate from following text */
+/* ============================================================
+   05. Images
+   Separate images from following text and provide an optional shadow class.
+   ============================================================ */
+
 img {
     margin-bottom: 1em;
 }
 
-/* Increase spacing between numbered list items in Chapter 4 only */
-#chapter-4-input-data-file-description ol > li {
-    margin-bottom: 1em;
+/* Apply a shadow to explicitly selected images. */
+.bordered-img {
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
 }
 
-/* Allow text wrapping in the last table column only */
+/* ============================================================
+   06. Tables: base formatting
+   Set table striping, header backgrounds, borders and cell padding.
+   ============================================================ */
+
+table.docutils tbody tr:nth-child(odd) {
+    background-color: #626466;
+}
+
+table.docutils tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+table.docutils thead tr th {
+    background-color: #ffffff !important;
+    font-weight: bold;
+}
+
+table.docutils th,
+table.docutils td {
+    border: 1px solid #cccccc;
+    padding: 6px 8px;
+}
+
+/* ============================================================
+   07. Tables: text wrapping and spacing
+   Wrap long descriptions in the last column and separate paragraphs.
+   ============================================================ */
+
 .wy-table-responsive table td:last-child,
 .wy-table-responsive table th:last-child {
     white-space: normal !important;
     overflow-wrap: break-word;
 }
 
-/* Add spacing between paragraphs in the last table column */
 .wy-table-responsive table td:last-child p:not(:last-child) {
     margin-bottom: 12px !important;
 }
 
-/* DAT file example titles */
+/* ============================================================
+   08. Tables: dark mode
+   Override base table colors to match sphinx-rtd-dark-mode.
+   ============================================================ */
+
+html[data-theme="dark"] table.docutils tbody tr:nth-child(odd),
+html[data-theme="dark"] table.docutils tbody tr:nth-child(odd) td {
+    background-color: #181818 !important;
+}
+
+html[data-theme="dark"] table.docutils tbody tr:nth-child(even),
+html[data-theme="dark"] table.docutils tbody tr:nth-child(even) td {
+    background-color: #141414 !important;
+}
+
+html[data-theme="dark"] table.docutils td,
+html[data-theme="dark"] table.docutils th {
+    color: #c1c1c1 !important;
+    border-color: #262626 !important;
+}
+
+html[data-theme="dark"] table.docutils thead th {
+    background-color: #181818 !important;
+    color: #c1c1c1 !important;
+}
+
+/* ============================================================
+   09. Data Input Manual
+   Format Chapter 4 numbered lists and DAT file example titles.
+   ============================================================ */
+
+#chapter-4-input-data-file-description ol>li {
+    margin-bottom: 1em;
+}
+
 .dat-file-title {
     text-align: center;
     font-style: italic;
