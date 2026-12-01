@@ -664,7 +664,7 @@ System Control Data
 
        * MUD = 0: Clear water flow.
        * MUD = 1: Hyperconcentrated sediment flow.
-       * MUD = 2: Combined mudflow and sediment transport two-phase.
+       * MUD = 2: Combined mudflow and sediment transport (two-phase).
 
        If MUD = 1 or MUD = 2, the sediment load (volume or
        concentration by volume) for either the floodplain
