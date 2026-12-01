@@ -4,7 +4,7 @@ Layouts
 FLO-2D MapCrafter can automate the creation of QGIS maps by using a
 predefined map layout. This feature is called **FLO-2D Layouts**.
 
-.. image:: /img/lay_1.png
+.. image:: img/lay_1.png
 
 Map Information
 ---------------
@@ -41,7 +41,7 @@ Example of the FLO-2D A4 & A3 Landscape layout. The legend should be
 added by the user, and small adjustments on the scale or other objects
 should be performed by the user.
 
-.. image:: /img/lay_2.png
+.. image:: img/lay_2.png
 
 FLO-2D A4 & A3 Portrait
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -50,4 +50,4 @@ Example of the FLO-2D A4 & A3 Portrait layout. The legend should be
 added by the user, and small adjustments on the scale or other objects
 should be performed by the user.
 
-.. image:: /img/lay_3.png
+.. image:: img/lay_3.png

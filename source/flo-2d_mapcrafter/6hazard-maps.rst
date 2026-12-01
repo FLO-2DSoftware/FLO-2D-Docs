@@ -7,7 +7,7 @@ based on FLO-2D simulations, aiding in risk management.
 Australian Rainfall & Runoff (ARR)
 ----------------------------------
 
-.. image:: /img/haz_1.png
+.. image:: img/haz_1.png
 
 This hazard map is based on the *Australian Rainfall & Runoff: A Guide
 to Flood Estimation (2019)*.
@@ -28,7 +28,7 @@ Flood Hazard Map
 Swiss
 -----
 
-.. image:: /img/haz_2.png
+.. image:: img/haz_2.png
 
 These hazard maps are based on *Vademecum: Hazard maps and related
 instruments (2005)*.
@@ -52,7 +52,7 @@ Debris Intensity Map
 US Bureau of Reclamation
 ------------------------
 
-.. image:: /img/haz_3.png
+.. image:: img/haz_3.png
 
 These hazard maps are based on the *Downstream Hazard Classification
 Guidelines (1988)*.
@@ -122,7 +122,7 @@ The CSU equation estimates local pier scour depth as a function of flow depth, v
 
 Hydraulic variables are extracted from raster datasets and combined with pier attributes supplied by the user.
 
-.. image:: /img/pier001.png
+.. image:: img/pier001.png
 
 CSU Pier Scour Equation
 -------------------------
@@ -347,11 +347,11 @@ Example Project
 1. Run FLO-2D simulation and generate depth and velocity outputs.
 2. Load the project in **QGIS** and run **Mapcrafter**.
 
-.. image:: /img/pier002.png
+.. image:: img/pier002.png
 
 3. Find the **Hazard** tab and set the **Pier Scour** Variables. 
 
-.. image:: /img/pier003.png
+.. image:: img/pier003.png
 
 4. Click Create Maps and the **Pier Scour** map is added to the **Hazard Group**.
 
@@ -362,7 +362,7 @@ Sample this output with a pier map to get local results.
 
 5. Check the pier scour map in the Layers List and expand the raster layer to show the style limis.
 
-.. image:: /img/pier004.png
+.. image:: img/pier004.png
 
 Limitations
 ~~~~~~~~~~~~~~~~~~~~
