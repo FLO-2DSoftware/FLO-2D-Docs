@@ -141,3 +141,13 @@ img {
     white-space: normal !important;
     overflow-wrap: break-word;
 }
+
+/* Add paragraph spacing in the last table column */
+.wy-table-responsive table td:last-child p {
+    margin-bottom: 12px;
+}
+
+/* Remove extra spacing after the last paragraph */
+.wy-table-responsive table td:last-child p:last-child {
+    margin-bottom: 0;
+}
