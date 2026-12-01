@@ -8457,22 +8457,22 @@ Spatially Variable Shallow N-Values
    For example, at 1 ft (0.3 m), the computed roughness will be about 1.31 times the assigned roughness for a flow depth of 3 ft.
    Assigning a ROUGHADJ value may reduce unexpected high Froude numbers.
 
-       The following rules apply:
+  The following rules apply:
 
-       .. list-table::
-          :widths: 55 45
-          :header-rows: 1
+  .. list-table::
+    :widths: 55 45
+    :header-rows: 1
 
-          * - Flow Depth
-            - Manning's n
-          * - 0.0 < depth < 0.2 ft (0.06 m)
-            - n = SHALLOWN
-          * - 0.2 ft (0.06 m) < depth < 0.5 ft (0.15 m)
-            - n = SHALLOWN / 2
-          * - 0.5 ft (0.15 m) < depth < 3 ft (1 m)
-            - :math:`n = n_b \cdot 1.5 \cdot e^{-(0.4\,depth/dmax)}`
-          * - depth > 3 ft (1 m)
-            - n-value in MANNINGS_N.DAT
+    * - Flow Depth
+      - Manning's n
+    * - 0.0 < depth < 0.2 ft (0.06 m)
+      - n = SHALLOWN
+    * - 0.2 ft (0.06 m) < depth < 0.5 ft (0.15 m)
+      - n = SHALLOWN / 2
+    * - 0.5 ft (0.15 m) < depth < 3 ft (1 m)
+      - :math:`n = n_b \cdot 1.5 \cdot e^{-(0.4\,depth/dmax)}`
+    * - depth > 3 ft (1 m)
+      - n-value in MANNINGS_N.DAT
 
 .. _file-gutter-dat:
 
@@ -9020,6 +9020,7 @@ File: TAILINGS.DAT
 
 Tailings Depth Data
 ^^^^^^^^^^^^^^^^^^^
+
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
@@ -9030,9 +9031,10 @@ Tailings Depth Data
                                 <i>I = grid element that has a tailings depth assigned.</i>
 
     Notes:
-     Line 1: Repeat this line for each grid element has a tailings depth assigned.
-    </pre
+     Line 1: Repeat this line for each grid element that has a tailings depth assigned.
+    </pre>
     </div>
+
 .. raw:: html
 
     <br><br>
