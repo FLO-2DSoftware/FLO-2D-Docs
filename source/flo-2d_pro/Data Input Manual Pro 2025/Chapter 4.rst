@@ -326,7 +326,7 @@ System Control Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -960,7 +960,7 @@ Numerical Stability Control Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-    :widths: 25 25 25 25
+    :widths: auto
     :header-rows: 0
 
     * - **VARIABLE**
@@ -1222,7 +1222,7 @@ Floodplain Grid Element Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-    :widths: 25 25 25 25
+    :widths: auto
     :header-rows: 0
 
     * - **VARIABLE**
@@ -1361,7 +1361,7 @@ Floodplain Grid Element n-Value Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-    :widths: 25 25 25 25
+    :widths: auto
     :header-rows: 0
 
     * - **VARIABLE**
@@ -1459,7 +1459,7 @@ Topographical Elevation Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-    :widths: 25 25 25 25
+    :widths: auto
     :header-rows: 0
 
     * - **VARIABLE**
@@ -1571,7 +1571,7 @@ Inflow Hydrograph Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-    :widths: 25 25 25 25
+    :widths: auto
     :header-rows: 0
 
     * - **VARIABLE**
@@ -1867,7 +1867,7 @@ Outflow Hydrograph Data
 
 
 .. list-table::
-    :widths: 25 25 25 25
+    :widths: auto
     :header-rows: 0
 
     * - **VARIABLE**
@@ -2087,7 +2087,7 @@ Rainfall Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-    :widths: 25 25 25 25
+    :widths: auto
     :header-rows: 0
 
     * - **VARIABLE**
@@ -2274,7 +2274,7 @@ Realtime Rainfall Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-    :widths: 25 25 25 25
+    :widths: auto
     :header-rows: 0
 
     * - **VARIABLE**
@@ -2397,7 +2397,7 @@ Realtime Rainfall Data Map
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-    :widths: 25 25 25 25
+    :widths: auto
     :header-rows: 0
 
     * - **VARIABLE**
@@ -2482,7 +2482,7 @@ Realtime Rainfall Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-    :widths: 25 25 25 25
+    :widths: auto
     :header-rows: 0
 
     * - **VARIABLE**
@@ -2625,7 +2625,7 @@ Infiltration Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -3073,7 +3073,7 @@ Evaporation Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
    * - VARIABLE
@@ -3217,7 +3217,7 @@ Channel Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
    * - **VARIABLE**
@@ -3694,7 +3694,7 @@ Channel Bank Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -3798,7 +3798,7 @@ Cross-section Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -3970,7 +3970,7 @@ Hydraulic Structure Data - Culverts, Bridges, Weirs, Etc.
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -4578,7 +4578,7 @@ Submergence Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -4703,7 +4703,7 @@ Street Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -4951,7 +4951,7 @@ Floodplain Area Width Reduction Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -5133,7 +5133,7 @@ Multiple Channel (rill and Gully) Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -5326,7 +5326,7 @@ Multiple Channel Data (rill and Gully) Data Simplified
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -5481,7 +5481,7 @@ Mudflow and Sediment Transport Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -6005,7 +6005,7 @@ Levee and Failure Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -6353,7 +6353,7 @@ Floodplain Cross-section Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -6585,7 +6585,7 @@ Dam and Levee Erosion Breach Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -7338,7 +7338,7 @@ Floodplain Limiting Froude Numbers
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -7427,7 +7427,7 @@ Storm Drain Data File
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -7642,7 +7642,7 @@ Storm Drain Type 4 Rating Table File
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -7791,7 +7791,7 @@ Storm Drain Outfall Data File
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -7883,7 +7883,7 @@ Storm Drain Blockage Method File
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -7977,7 +7977,7 @@ Drop Box Volume File
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -8081,7 +8081,7 @@ Spatially Variable Tolerance Values
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -8165,7 +8165,7 @@ Water Surface Elevation Comparison
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -8258,7 +8258,7 @@ Water Surface Elevation Comparison
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -8351,7 +8351,7 @@ Array of Grid Elements for Time Output
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -8422,7 +8422,7 @@ Spatially Variable Shallow N-Values
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -8538,7 +8538,7 @@ Floodplain Street Element Gutter Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -8690,7 +8690,7 @@ Building Collapse Parameters
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -8801,7 +8801,7 @@ Surface Water Rating Tables
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -8893,7 +8893,7 @@ Array Of Interior Grid Elements
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -8975,7 +8975,7 @@ Bridge Cross-sections
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -9063,7 +9063,7 @@ Tailings Depth Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -9140,7 +9140,7 @@ Tailings Depth and CV Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -9239,7 +9239,7 @@ Stacked Tailings Depth Data
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -9335,7 +9335,7 @@ Low Impact Development (LID) Data File
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -9421,7 +9421,7 @@ Multiple Domain Data File
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
@@ -9518,7 +9518,7 @@ Steep Slope N-Value Data File
 \(s) Switch (i) = Integer variable (r) = Real variable (c) = Character
 
 .. list-table::
-   :widths: 25 25 25 25
+   :widths: auto
    :header-rows: 0
 
 
