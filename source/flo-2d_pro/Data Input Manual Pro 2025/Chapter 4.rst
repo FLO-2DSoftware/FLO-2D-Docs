@@ -372,6 +372,8 @@ System Control Data
 
        The shallow n adjustment is applied after AMANN.
 
+       (see comment 3)
+
    * - DEPRESSDEPTH
      - **r**
      - **-110.0 to**
@@ -384,7 +386,6 @@ System Control Data
          A value of DEPRESSDEPTH = 3.0 ft is suggested.
 
          Depressed elements may be real, but in most cases isolated depressed elements are a result
-
          of poor topographic data.
 
        - Identifies low levee crest elevations.
@@ -398,9 +399,8 @@ System Control Data
      - **0.01 - 100**
 
        **0.003 - 30**
-     - Flow depth (ft or m) for a depth-duration analysis. When a flow depth greater than DEPTHDUR is computed,
-
-       the time duration of inundation for that grid element is tracked and reported in the DEPTHDUR.OUT file
+     - Flow depth (ft or m) for a depth-duration analysis. When a flow depth greater than DEPTHDUR is computed, 
+       the time duration of inundation for that grid element is tracked and reported in the DEPTHDUR.OUT file.
 
        (see comment 8).
 
@@ -419,7 +419,6 @@ System Control Data
      - r
      -
      - The end time for the delayed time series output data (hours). Should be greater than STARTTIMTEP and
-
        up to SIMUL.
 
        To shorten the timeseries output, set the value to a lower time limit than SIMUL.
@@ -427,8 +426,7 @@ System Control Data
    * - FROUDL
      - r
      - **0 - 5**
-     - Limiting Froude number for overland flow. When FROUDL is exceeded, the floodplain n-value is
-
+     - Limiting Froude number for overland flow. When FROUDL is exceeded, the floodplain n-value is 
        increased by 0.001 for that grid element for the next timestep (see comment 3).
 
        The increased n-values are reported in the ROUGH.OUT and FPLAIN.RGH files\.
@@ -499,14 +497,11 @@ System Control Data
 
        An initial FLO-2D flood simulation must be completed prior to a floodway simulation (see comment 5).
 
-       If IFLOODWAY = 2, the floodway base flow condition is defined by the DEPFP.OUT from a previous run
-
-       that lists the maximum flow depth associated with an inflow hydrograph that represents only the
-
+       If IFLOODWAY = 2, the floodway base flow condition is defined by the DEPFP.OUT from a previous run 
+       that lists the maximum flow depth associated with an inflow hydrograph that represents only the 
        base flow.
 
-       Run the baseflow run first and then set the IFLOODWAY = 2 and run the flood simulation in the same
-
+       Run the baseflow run first and then set the IFLOODWAY = 2 and run the flood simulation in the same 
        folder so that a flood arrival time and a peak flood time are reported separately.
 
        Results in TIME_TO_ABOVE_BASFLOW.OUT
