@@ -658,15 +658,31 @@ System Control Data
      - **0 = off**
 
        **1 = on**
-     - Set MUD = 0 for clear water and MUD = 1 for hyperconcentrated sediment flow.
 
-       If MUD = 1 the sediment load (volume or concentration by volume) for either the
+       **2 = on**
+     - Specifies the type of sediment flow simulation.
 
-       floodplain hydrograph HP(I,J,3) or the channel hydrograph H(I,J,3)
+       * MUD = 0: Clear water flow.
+       * MUD = 1: Hyperconcentrated sediment flow.
+       * MUD = 2: Combined mudflow and sediment transport two-phase.
 
-       must be assigned to each inflow hydrograph pair (comments 1 and 3).
+       If MUD = 1 or MUD = 2, the sediment load (volume or
+       concentration by volume) for either the floodplain
+       hydrograph HP(I,J,3) or the channel hydrograph H(I,J,3)
+       must be assigned to each inflow hydrograph pair (comment 1).
 
-       The SED.DAT file must be created.
+       The following data file requirements apply:
+
+       * MUD = 1: The SED.DAT file must be created.
+       * MUD = 2: The SED.DAT file must be created and must
+         include both mudflow and sediment transport data lines.
+
+       If MUD = 2, one of the following files may also be required:
+
+       * TAILINGS_STACK_DEPTH.DAT: Stacked tailings depth data.
+       * TAILINGS.DAT: Tailings depth data.
+       * TAILINGS_CV.DAT: Tailings depth and sediment concentration
+         by volume (CV) data.
 
    * - NOPRTC
      - s
