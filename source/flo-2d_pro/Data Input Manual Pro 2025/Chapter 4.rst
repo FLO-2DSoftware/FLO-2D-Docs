@@ -1177,7 +1177,7 @@ Floodplain Grid Element Data
 .. raw:: html
 
     <div style="border: 2px solid black; padding: 5px; display: inline-block;">
-        <div><pre><i>           FPLAIN.DAT File Example </i></pre></div>
+        <div class="dat-file-title">FPLAIN.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     1  0    2   10  0   0.060   4005.23
@@ -7389,13 +7389,9 @@ Storm Drain Data File
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
     D 14291 I37CP1WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
-
     D 14481 I37CP2WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
-
-    D 13785 I14CP1WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.00
-
-    D 13968 I14CP2WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.00
-
+    D 13785 I14CP1WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.0
+    D 13968 I14CP2WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.0
     D 14156 I15WTRCLRL 3 11.00 7.00 0.50 3.00 0 0.00
     </pre>
     </div>
@@ -7604,18 +7600,21 @@ Storm Drain Type 4 Rating Table File
 .. raw:: html
 
     <div style="border:2px solid black;padding:5px;display:inline-block;">
-        <div class="dat-file-title">SWMMFLO.DAT File Example</div>
+        <div class="dat-file-title">SWMMFLORT.DAT File Example</div>
         <hr style="margin:4px 0;border:2px solid black;">
     <pre>
-    D 14291 I37CP1WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
-
-    D 14481 I37CP2WTRADL 2 13.00 1.00 0.42 2.30 0 0.00
-
-    D 13785 I14CP1WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.00
-
-    D 13968 I14CP2WTRCLRL 2 20.00 1.00 0.42 2.30 0 0.00
-
-    D 14156 I15WTRCLRL 3 11.00 7.00 0.50 3.00 0 0.00
+    D 35634 I4-37-32-26-1
+    N 0.00   0.00
+    N 0.17   0.24
+    N 0.31   0.64
+    N 0.36   0.80
+    N 0.61   2.00
+    N 0.88   4.00
+    ...
+    S 17562 I4-37-32-41 1.00
+    F 2 1 0 1
+    S 20365 I4-37-32-44 1.00
+    F 2 1 0 1
     </pre>
     </div>
 
