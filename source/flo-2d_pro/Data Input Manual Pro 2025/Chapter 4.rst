@@ -409,10 +409,8 @@ System Control Data
      - **0 - 10**
 
        **0 - 3**
-     - The floodway encroachment increase in flow depth (ft or m). The IFLOODWAY switch must be set to 1 and
-
-       a previous FLO-2D simulation must be completed for the project to generate the maximum water surface
-
+     - The floodway encroachment increase in flow depth (ft or m). The IFLOODWAY switch must be set to 1 and 
+       a previous FLO-2D simulation must be completed for the project to generate the maximum water surface 
        elevations.
 
    * - ENDTIMTEP
@@ -452,13 +450,11 @@ System Control Data
 
        **2**
      - IBACKUP = 1 creates a backup file of all the data files with a \*.BAC extension for data
-
        error troubleshooting.
 
        It also enables the model to be resumed following termination from the last output interval.
 
        IBACKUP = 2 enables elevation changes for outflow nodes made at runtime to be permanently
-
        written to the FPLAIN.RGH file.
 
        (see comment 10).
@@ -521,7 +517,6 @@ System Control Data
 
        **1 = on**
      - Set IMULTC = 1 to simulate multiple channel (rill and gully flow) rather than overland sheet flow
-
        between multiple channel elements.
 
        The MULT.DAT and/or SIMPLE_MULT.DAT files must be created.
@@ -532,7 +527,6 @@ System Control Data
 
        **1 = on**
      - Set IMODFLOW = 1 to simulate surface-groundwater exchange. This switch initiated the linked MODFLOW
-
        groundwater model a during the FLO-2D simulation.
 
    * - INFIL
@@ -541,8 +535,8 @@ System Control Data
 
        **1 = on**
      - INFIL = 1 initiates an infiltration subroutine using the Green-Ampt infiltration model for either
-
        channel or overland infiltration.
+
        The INFIL.DAT file must be created.
 
    * - IRAIN
@@ -628,7 +622,6 @@ System Control Data
        Use this switch position with batch runs.
 
        LGPLOT = 2 displays the graphical floodwave progression over the grid system (flow depth)
-
        and inflow hydrograph.
 
    * - METRIC
@@ -733,9 +726,7 @@ System Control Data
      - r
      - **0 - 100**
      - Output interval (hrs) that the flow depth, resolved velocity, x-velocity, y-velocity and
-
        water surface elevation datasets are reported to the TIMDEP.OUT file for a post-simulation
-
        flood animation.
 
        TIMTEP should be a multiple of TOUT.The switch ITIMTEP is required.
@@ -770,7 +761,6 @@ System Control Data
      - Volumetric concentration to bulk the inflow discharge hydrograph (channel or floodplain).
 
        For example, set XCONC = 0.20 for a concentration of 20% by volume. This will account
-
        for sediment bulking without initiating the hyperconcentrated sediment transport routine.
 
        If simulating clear water flooding, set XCONC = 0.
@@ -966,15 +956,13 @@ Numerical Stability Control Data
       - 0.2 - 0.9
       - Courant number for channels.
 
-        Courant-Friedrich-Lewy numerical stability parameter that relates the floodwave movement
-
+        Courant-Friedrich-Lewy numerical stability parameter that relates the floodwave movement 
         in channels to the discretized model in space and time (see comments 3 thru 5).
 
     * - COURANTFP
       - **r**
       - 0.2 - 0.9
-      - Courant number for floodplain. Numerical stability parameter that relates the floodwave
-
+      - Courant number for floodplain. Numerical stability parameter that relates the floodwave 
         movement for overland flow to the discretized model in space and time
 
         (see comments 3 thru 5).
@@ -982,8 +970,7 @@ Numerical Stability Control Data
     * - COURANTST
       - **r**
       - 0.2 - 0.9
-      - Courant number for streets. Courant number for floodplain. Numerical stability parameter
-
+      - Courant number for streets. Courant number for floodplain. Numerical stability parameter 
         that relates the floodwave movement in streets to the discretized model in space and time.
 
         (see comments 3 thru 5).
@@ -1594,7 +1581,9 @@ Inflow Hydrograph Data
       - H
       - Character ‘H’ that identifies Line 3 inflow hydrograph time and discharge pairs.
 
-        Each line of the hydrograph begins with ‘H’. Variable is case sensitive. It must be upper case.
+        Each line of the hydrograph begins with ‘H’. 
+        
+        Variable is case sensitive and it must be upper case.
 
     * - IDEPLT
       - **i**
@@ -1610,7 +1599,7 @@ Inflow Hydrograph Data
       - F or C
       - Character ‘F’ or ‘C’ to identify the inflow hydrograph grid element as a floodplain ‘F’ or a channel ‘C (see comment 1).
 
-        Variable is Case Sensitive. It must be upper case.
+        Variable is case sensitive and it must be upper case.
 
     * - INOUTFC(I)
       - **s**
@@ -1649,7 +1638,7 @@ Inflow Hydrograph Data
       - R
       - Character ‘R’ that identifies Line 4 for reservoir or ponded area water surface assignment.
 
-        Variable is Case Sensitive. It must be upper case.
+        Variable is case sensitive and it must be upper case.
 
     * - IRESGRID
       - **i**
@@ -1941,7 +1930,7 @@ Outflow Hydrograph Data
         O1 - O9
       - Character line identifier that initializes each line in the data file (see Comment 7).
 
-        Variable is case sensitive. It must be upper case.
+        Variable is case sensitive and it must be upper case.
 
     * - STA_TIME(J)
       - **r**
@@ -7495,12 +7484,16 @@ Storm Drain Data File
      - **c**
      - **Alpha Numeric**
      - Storm drain inlet name.
+       
        Inlet name in the SWMM.inp file.
+       
        Variable is not case sensitive.
+       
        No spaces in data.
 
-       Start the name with an i or I to indicate an inlet: im or IM for manholes.
+       Start the name with an "I" to indicate an inlet: "IM" for manholes.
        This is mandatory.
+       
        (See comment 1)
 
    * - SWMMwidth(I)
@@ -7692,11 +7685,14 @@ Storm Drain Type 4 Rating Table File
      - Character line identifier.
 
        N = New line for rating table.
+
        D = Rating table lines.
 
        S = New line for generalized culvert equation.
 
        F = Detailed line for generalized culvert equation.
+
+       Variable is case sensitive and it must be upper case.
 
    * - SWMM_JT(I)
      - **i**
@@ -8011,7 +8007,7 @@ Drop Box Volume File
 
 
    * - **Pipe Diameter (ft)**
-     - **Dropbox Surf Area (ft\ :sup:`2`)**
+     - **Dropbox Surface Area (ft²)**
 
    * - 5
      - 19.635
