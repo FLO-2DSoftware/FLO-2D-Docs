@@ -8457,15 +8457,22 @@ Spatially Variable Shallow N-Values
    For example, at 1 ft (0.3 m), the computed roughness will be about 1.31 times the assigned roughness for a flow depth of 3 ft.
    Assigning a ROUGHADJ value may reduce unexpected high Froude numbers.
 
-   The following rules apply:
+       The following rules apply:
 
-       .. raw:: html
+       .. list-table::
+          :widths: 55 45
+          :header-rows: 1
 
-           If the<br>
-           0.0 < flow depth < 0.2 ft (0.06 m)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = SHALLOWN value<br>
-           0.2 ft (0.06 m) < flow depth < 0.5 ft (0.15 m)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = SHALLOWN/2<br>
-           0.5 ft (0.15 m) < flow depth < 3 ft (1 m)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = n<sub>b</sub> * 1.5 * e<sup>-(0.4 depth/dmax)</sup><br>
-           3 ft (1 m) < flow depth&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;n = n-value in MANNINGS_N.DAT
+          * - Flow Depth
+            - Manning's n
+          * - 0.0 < depth < 0.2 ft (0.06 m)
+            - n = SHALLOWN
+          * - 0.2 ft (0.06 m) < depth < 0.5 ft (0.15 m)
+            - n = SHALLOWN / 2
+          * - 0.5 ft (0.15 m) < depth < 3 ft (1 m)
+            - :math:`n = n_b \cdot 1.5 \cdot e^{-(0.4\,depth/dmax)}`
+          * - depth > 3 ft (1 m)
+            - n-value in MANNINGS_N.DAT
 
 .. _file-gutter-dat:
 
