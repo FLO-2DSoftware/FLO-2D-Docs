@@ -448,8 +448,8 @@ the problem, and corrective steps.
 
    .. _ch-001:
 
-   CH-001: Cross Section Does Not Intersect Both Banks
-   +++++++++++++++++++++++++++++++++++++++++++++++++++
+   **CH-001: Cross Section Does Not Intersect Both Banks**
+   
 
    **Problem:** A cross section does not intersect both the left
    and right channel banks.
@@ -466,8 +466,7 @@ the problem, and corrective steps.
 
    .. _ch-002:
 
-   CH-002: Left Bank Intersects a Cross Section More Than Once
-   +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+   **CH-002: Left Bank Intersects a Cross Section More Than Once**
 
    **Problem:** A left bank segment touches or intersects the same
    cross-section line at more than one location.
@@ -487,8 +486,8 @@ the problem, and corrective steps.
 
    .. _ch-003:
 
-   CH-003: Incorrect Starting Cross-Section Alignment
-   ++++++++++++++++++++++++++++++++++++++++++++++++++
+   **CH-003: Incorrect Starting Cross-Section Alignment**
+   
 
    **Problem:** The starting bank nodes and cross-section endpoints
    are not located within the corresponding grid elements.
@@ -507,8 +506,8 @@ the problem, and corrective steps.
 
    .. _ch-006:
 
-   CH-006: Schematized Channel Segments Layer Is Empty
-   +++++++++++++++++++++++++++++++++++++++++++++++++++
+   **CH-006: Schematized Channel Segments Layer Is Empty**
+   
 
    **Problem:** The Schematized Channel Editor cannot find any
    schematized channel segments.
@@ -528,8 +527,8 @@ the problem, and corrective steps.
 
    .. _ch-007:
 
-   CH-007: Channel Segment Missing
-   +++++++++++++++++++++++++++++++
+   **CH-007: Channel Segment Missing**
+   
 
    **Problem:** The selected channel segment cannot be found
    in the schematized channel data.
@@ -548,8 +547,8 @@ the problem, and corrective steps.
 
    .. _ch-008:
 
-   CH-008: No Schematized Channel Cross Sections
-   +++++++++++++++++++++++++++++++++++++++++++++
+   **CH-008: No Schematized Channel Cross Sections**
+   
 
    **Problem:** No schematized channel cross sections were found
    for the selected channel element or segment.
@@ -568,8 +567,8 @@ the problem, and corrective steps.
 
    .. _ch-004:
 
-   CH-004: Insufficient Channel Width
-   ++++++++++++++++++++++++++++++++++
+   **CH-004: Insufficient Channel Width**
+   
 
    **Problem:** The channel width is insufficient for
    interpolation.
@@ -603,8 +602,8 @@ the problem, and corrective steps.
 
    .. _ch-005:
 
-   CH-005: Missing Manning's n-Value
-   +++++++++++++++++++++++++++++++++
+   **CH-005: Missing Manning's n-Value**
+   
 
    **Problem:** One or more channel cross sections are missing
    Manning's roughness coefficients.
@@ -623,8 +622,8 @@ the problem, and corrective steps.
 
    .. _ch-009:
 
-   CH-009: Rectangular Cross Section Has No Data
-   +++++++++++++++++++++++++++++++++++++++++++++
+   **CH-009: Rectangular Cross Section Has No Data**
+   
 
    **Problem:** A channel element is assigned a Rectangular (R)
    cross-section type, but the corresponding geometry data
@@ -645,8 +644,8 @@ the problem, and corrective steps.
 
    .. _ch-010:
 
-   CH-010: Variable Cross Section Has No Data
-   ++++++++++++++++++++++++++++++++++++++++++
+   **CH-010: Variable Cross Section Has No Data**
+   
 
    **Problem:** A channel element is assigned a Variable (V)
    cross-section type, but the corresponding geometry data
@@ -667,8 +666,8 @@ the problem, and corrective steps.
 
    .. _ch-011:
 
-   CH-011: Trapezoidal Cross Section Has No Data
-   +++++++++++++++++++++++++++++++++++++++++++++
+   **CH-011: Trapezoidal Cross Section Has No Data**
+   
 
    **Problem:** A channel element is assigned a Trapezoidal (T)
    cross-section type, but the corresponding geometry data
@@ -689,8 +688,8 @@ the problem, and corrective steps.
 
    .. _ch-012:
 
-   CH-012: Natural Cross Section Has No Data
-   +++++++++++++++++++++++++++++++++++++++++
+   **CH-012: Natural Cross Section Has No Data**
+   
 
    **Problem:** A channel element is assigned a Natural (N)
    cross-section type, but the corresponding cross-section
